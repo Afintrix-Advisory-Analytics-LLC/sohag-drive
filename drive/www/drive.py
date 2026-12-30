@@ -18,8 +18,8 @@ def get_context():
     context.csrf_token = csrf_token
     context.site_name = frappe.local.site
 
-    context.title = "Frappe Drive"
-    context.description = "Visit Drive online."
+    context.title = "Document Management and File Collaboration - Afintrix"
+    context.description = "Shared workspace for business records and working documents."
 
     if not frappe.form_dict.app_path:
         return context
@@ -31,7 +31,7 @@ def get_context():
         # Ideally add thumbnail, but that might break if there's no thumbnail
         try:
             [title, owner, is_group] = frappe.get_cached_value("Drive File", parts[1], ["title", "owner", "is_group"])
-            context.title = "Folder - " + title if is_group else title
+            context.title = title + " - Afintrix"
             context.description = "Owned by " + frappe.get_cached_value("User", owner, "full_name")
         except:
             pass
@@ -55,6 +55,7 @@ def get_boot():
             "frappe_version": frappe.__version__,
             "default_route": get_default_route(),
             "site_name": frappe.local.site,
+            "time_zone": frappe.utils.get_system_timezone(),
             "read_only_mode": frappe.flags.read_only,
         }
     )

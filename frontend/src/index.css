@@ -21,13 +21,13 @@ html {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #c0c6cc;
+  background: var(--ax-line-strong);
   border-radius: 6px;
 }
 
 *::-webkit-scrollbar-track,
 *::-webkit-scrollbar-corner {
-  background: #ebeef0;
+  background: var(--ax-line-soft);
 }
 
 *::-webkit-scrollbar {

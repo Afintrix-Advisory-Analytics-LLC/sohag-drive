@@ -3,7 +3,7 @@
     :get-entities="getSlides"
     :empty="{
       icon: LucideGalleryVerticalEnd,
-      title: 'No presentations yet.',
+      title: 'No Presentations Yet',
     }"
   />
 </template>

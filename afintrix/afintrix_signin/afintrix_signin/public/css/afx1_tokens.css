@@ -1,0 +1,290 @@
+:root,
+[data-theme="light"] {
+
+	--afx-brand: var(--ax-blue);
+	--afx-navy: var(--ax-navy);
+	--afx-on-brand: var(--ax-on-fill);
+	--afx-gold: var(--ax-gold);
+	--afx-gold-deep: var(--ax-gold-hover);
+
+	--afx-brand-600: var(--ax-blue);
+	--afx-brand-700: var(--ax-active);
+	--afx-brand-800: var(--ax-active);
+	--afx-brand-050: var(--ax-active-tint);
+	--afx-brand-100: var(--ax-active-tint);
+	--afx-brand-200: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--afx-gold-ink: var(--ax-gold-ink);
+	--afx-gold-050: var(--ax-warn-tint);
+	--afx-gold-200: color-mix(in srgb, var(--ax-gold) 40%, var(--ax-surface));
+
+	--afx-rail: var(--ax-blue);
+	--afx-rail-bg: var(--ax-rail-bg);
+	--afx-rail-2: color-mix(in srgb, var(--ax-on-fill) 10%, transparent);
+	--afx-rail-3: color-mix(in srgb, var(--ax-on-fill) 18%, transparent);
+	--afx-rail-ink: color-mix(in srgb, var(--ax-on-fill) 82%, transparent);
+	--afx-rail-ink-2: var(--ax-on-fill);
+
+	--afx-rail-w: var(--ax-rail-w);
+	--afx-nav-w: var(--ax-panel-w);
+	--afx-top-h: 56px;
+
+	--afx-canvas: var(--ax-canvas);
+	--afx-panel: var(--ax-surface);
+	--afx-sunk: var(--ax-surface-2);
+	--afx-line: var(--ax-line);
+	--afx-line-2: var(--ax-line-soft);
+
+	--afx-ink-h: var(--ax-ink);
+	--afx-ink-2: var(--ax-text);
+	--afx-ink-3: var(--ax-muted);
+	--afx-ink-4: var(--ax-faint);
+
+	--afx-sh-1: var(--ax-shadow);
+	--afx-sh-2: var(--ax-shadow-pop);
+	--afx-sh-3: var(--ax-shadow-pop);
+
+	--afx-f-head: var(--ax-font-head);
+	--afx-f-body: var(--ax-font-body);
+
+	--gray-50: var(--ax-surface-2);
+	--gray-100: var(--ax-line-soft);
+	--gray-200: var(--ax-line);
+	--gray-300: var(--ax-line);
+	--gray-400: var(--ax-line-strong);
+	--gray-500: var(--ax-faint);
+	--gray-600: var(--ax-muted);
+	--gray-700: var(--ax-muted);
+	--gray-800: var(--ax-text);
+	--gray-900: var(--ax-ink);
+
+	--blue-50: var(--ax-info-tint);
+	--blue-100: var(--ax-active-tint);
+	--blue-200: color-mix(in srgb, var(--ax-blue) 20%, var(--ax-surface));
+	--blue-300: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--blue-400: var(--ax-viz-4);
+	--blue-500: var(--ax-blue);
+	--blue-600: var(--ax-blue);
+	--blue-700: var(--ax-active);
+	--blue-800: var(--ax-active);
+	--blue-900: var(--ax-ink);
+
+	--green-50: var(--ax-ok-tint);
+	--green-100: var(--ax-ok-tint);
+	--green-200: color-mix(in srgb, var(--ax-ok) 20%, var(--ax-surface));
+	--green-300: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--green-400: color-mix(in srgb, var(--ax-ok) 60%, var(--ax-surface));
+	--green-500: var(--ax-ok);
+	--green-600: var(--ax-ok);
+	--green-700: var(--ax-ok);
+	--green-800: var(--ax-ok);
+	--green-900: var(--ax-ok);
+
+	--red-50: var(--ax-bad-tint);
+	--red-100: var(--ax-bad-tint);
+	--red-200: color-mix(in srgb, var(--ax-bad) 20%, var(--ax-surface));
+	--red-300: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--red-400: color-mix(in srgb, var(--ax-bad) 60%, var(--ax-surface));
+	--red-500: var(--ax-bad);
+	--red-600: var(--ax-bad);
+	--red-700: var(--ax-bad);
+	--red-800: var(--ax-bad);
+	--red-900: var(--ax-bad);
+
+	--amber-50: var(--ax-warn-tint);
+	--amber-100: var(--ax-warn-tint);
+	--amber-200: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--amber-300: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--amber-400: var(--ax-gold);
+	--amber-500: var(--ax-gold-hover);
+	--amber-600: var(--ax-warn);
+	--amber-700: var(--ax-warn);
+	--amber-800: var(--ax-warn);
+	--amber-900: var(--ax-warn);
+
+	--yellow-50: var(--ax-warn-tint);
+	--yellow-100: var(--ax-warn-tint);
+	--yellow-200: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--yellow-300: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--yellow-400: var(--ax-gold);
+	--yellow-500: var(--ax-gold-hover);
+	--yellow-600: var(--ax-warn);
+	--yellow-700: var(--ax-warn);
+	--yellow-800: var(--ax-warn);
+	--yellow-900: var(--ax-warn);
+
+	--orange-50: var(--ax-warn-tint);
+	--orange-100: var(--ax-warn-tint);
+	--orange-200: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--orange-300: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--orange-400: var(--ax-gold);
+	--orange-500: var(--ax-gold-hover);
+	--orange-600: var(--ax-warn);
+	--orange-700: var(--ax-warn);
+	--orange-800: var(--ax-warn);
+	--orange-900: var(--ax-warn);
+
+	--purple-50: var(--ax-active-tint);
+	--purple-100: var(--ax-active-tint);
+	--purple-200: color-mix(in srgb, var(--ax-navy) 20%, var(--ax-surface));
+	--purple-300: color-mix(in srgb, var(--ax-navy) 40%, var(--ax-surface));
+	--purple-400: var(--ax-viz-4);
+	--purple-500: var(--ax-blue);
+	--purple-600: var(--ax-navy);
+	--surface-purple-7: var(--afx-brand);
+	--surface-purple-5: var(--afx-brand);
+	--outline-purple-6: var(--afx-brand);
+	--outline-purple-4: var(--afx-brand);
+	--purple-700: var(--ax-navy);
+	--purple-800: var(--ax-navy);
+	--purple-900: var(--ax-ink);
+
+	--teal-50: var(--ax-surface-2);
+	--teal-100: var(--ax-line-soft);
+	--teal-200: var(--ax-line);
+	--teal-300: var(--ax-line-strong);
+	--teal-400: var(--ax-faint);
+	--teal-500: var(--ax-muted);
+	--teal-600: var(--ax-muted);
+	--teal-700: var(--ax-text);
+	--teal-800: var(--ax-text);
+	--teal-900: var(--ax-ink);
+
+	--cyan-50: var(--ax-surface-2);
+	--cyan-100: var(--ax-line-soft);
+	--cyan-200: var(--ax-line);
+	--cyan-300: var(--ax-line-strong);
+	--cyan-400: var(--ax-faint);
+	--cyan-500: var(--ax-muted);
+	--cyan-600: var(--ax-muted);
+	--cyan-700: var(--ax-text);
+	--cyan-800: var(--ax-text);
+	--cyan-900: var(--ax-ink);
+
+	--orange-avatar-bg: var(--afx-gold-050);
+	--orange-avatar-color: var(--afx-gold-ink);
+	--pink-avatar-bg: var(--afx-gold-050);
+	--pink-avatar-color: var(--afx-gold-ink);
+	--yellow-avatar-bg: var(--afx-gold-050);
+	--yellow-avatar-color: var(--afx-gold-ink);
+	--blue-avatar-bg: var(--afx-brand-050);
+	--blue-avatar-color: var(--afx-brand);
+	--dark-green-avatar-bg: var(--ax-active-tint);
+	--dark-green-avatar-color: var(--afx-navy);
+	--green-avatar-bg: var(--afx-brand-050);
+	--green-avatar-color: var(--afx-brand);
+	--red-avatar-bg: var(--ax-active-tint);
+	--red-avatar-color: var(--afx-navy);
+	--purple-avatar-bg: var(--ax-active-tint);
+	--purple-avatar-color: var(--afx-navy);
+	--gray-avatar-bg: var(--gray-100);
+	--gray-avatar-color: var(--afx-ink-3);
+
+	--outline-gray-1: var(--ax-line);
+	--outline-gray-2: var(--ax-line);
+	--outline-gray-3: var(--ax-line-strong);
+	--outline-gray-4: var(--ax-faint);
+	--outline-gray-5: var(--ax-text);
+	--outline-gray-modals: var(--ax-line);
+	--outline-blue-1: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+
+	--surface-gray-1: var(--ax-surface-2);
+	--surface-gray-2: var(--ax-line-soft);
+	--surface-gray-3: var(--ax-line);
+	--surface-gray-4: var(--ax-line);
+	--surface-gray-5: var(--ax-muted);
+	--surface-gray-6: var(--ax-text);
+	--surface-gray-7: var(--ax-ink);
+	--surface-menu-bar: var(--ax-surface-2);
+	--surface-modal: var(--ax-surface);
+	--surface-white: var(--ax-surface);
+	--surface-blue-1: var(--ax-active-tint);
+	--surface-blue-2: var(--ax-active-tint);
+	--surface-blue-3: var(--ax-fill);
+
+	--ink-gray-1: var(--ax-line);
+	--ink-gray-2: var(--ax-line);
+	--ink-gray-3: var(--ax-line-strong);
+	--ink-gray-4: var(--ax-faint);
+	--ink-gray-5: var(--ax-muted);
+	--ink-gray-6: var(--ax-muted);
+	--ink-gray-7: var(--ax-muted);
+	--ink-gray-8: var(--ax-text);
+	--ink-gray-9: var(--ax-ink);
+	--ink-blue-1: var(--ax-active-tint);
+	--ink-blue-2: var(--ax-blue);
+	--ink-blue-3: var(--ax-blue);
+
+	--bg-color: var(--afx-canvas);
+	--fg-color: var(--afx-panel);
+	--card-bg: var(--afx-panel);
+	--subtle-accent: var(--afx-sunk);
+	--subtle-fg: var(--afx-line-2);
+	--fg-hover-color: var(--afx-brand-050);
+	--control-bg: var(--ax-field);
+	--control-bg-on-gray: var(--ax-line-soft);
+	--awesomebar-focus-bg: var(--afx-panel);
+	--modal-bg: var(--afx-panel);
+	--popover-bg: var(--afx-panel);
+	--navbar-bg: var(--afx-panel);
+	--highlight-color: var(--afx-sunk);
+	--sidebar-select-color: var(--afx-brand-050);
+
+	--border-color: var(--afx-line);
+	--dark-border-color: var(--ax-line-strong);
+	--table-border-color: var(--afx-line);
+	--btn-group-border-color: var(--afx-line);
+
+	--primary: var(--ax-fill);
+	--primary-color: var(--ax-fill);
+	--brand-color: var(--afx-brand);
+	--border-primary: var(--ax-fill);
+	--btn-primary: var(--ax-fill);
+	--checkbox-color: var(--afx-brand);
+	--checkbox-gradient: linear-gradient(180deg, var(--afx-brand) -124.51%, var(--afx-brand) 100%);
+	--checkbox-focus-shadow: 0 0 0 3px var(--ax-focus-ring);
+	--focus-blue: 0 0 0 3px var(--ax-focus-ring);
+	--focus-default: 0 0 0 3px var(--ax-focus-ring);
+
+	--text-color: var(--ax-text);
+	--heading-color: var(--ax-heading);
+	--text-neutral: var(--afx-ink-h);
+	--text-muted: var(--afx-ink-3);
+	--text-light: var(--afx-ink-4);
+	--disabled-text-color: var(--afx-ink-4);
+	--disabled-control-bg: var(--ax-line-soft);
+	--input-disabled-bg: var(--ax-line-soft);
+
+	--border-radius-tiny: 5px;
+	--border-radius-sm: var(--ax-r-field);
+	--border-radius: var(--ax-r-field);
+	--border-radius-md: var(--ax-r-field);
+	--border-radius-lg: var(--ax-r-field);
+	--border-radius-xl: var(--ax-r-field);
+
+	--input-height: 40px;
+	--btn-height: 40px;
+	--navbar-height: 56px;
+	--page-max-width: 1180px;
+
+	--shadow-xs: var(--afx-sh-1);
+	--shadow-sm: var(--afx-sh-1);
+	--shadow-base: var(--afx-sh-1);
+	--shadow-md: var(--afx-sh-2);
+	--shadow-lg: var(--afx-sh-2);
+	--shadow-xl: var(--afx-sh-2);
+	--shadow-2xl: var(--afx-sh-3);
+	--card-shadow: var(--afx-sh-1);
+	--modal-shadow: var(--afx-sh-3);
+	--btn-shadow: none;
+	--shadow-inset: inset 0 -1px 0 var(--afx-line);
+
+	--font-stack: var(--afx-f-body);
+	--text-bold: 600;
+	--weight-regular: 400;
+	--weight-medium: 500;
+	--weight-semibold: 600;
+	--weight-bold: 700;
+
+	--scrollbar-thumb-color: var(--ax-line-strong);
+	--scrollbar-track-color: transparent;
+}

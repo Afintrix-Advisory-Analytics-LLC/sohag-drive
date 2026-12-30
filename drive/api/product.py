@@ -30,7 +30,7 @@ def create_team(user, team_name=None, icon=None, s3_bucket=None, prefix=None, pe
     Used for creating teams (including the personal "team")
     """
     if (s3_bucket or prefix) and not check_is_admin()["is_admin"]:
-        frappe.throw("Only Drive admins can choose where a team's files are stored.", frappe.PermissionError)
+        frappe.throw("Only administrators can choose where a team's files are stored.", frappe.PermissionError)
     team_name = team_name if team_name else frappe.session.user
     exists = frappe.db.exists("Drive Team", {"title": team_name, "owner": user})
     if exists:
@@ -242,7 +242,7 @@ def send_otp(email, login):
         try:
             account_request.send_otp()
         except:
-            frappe.throw("Please setup an email account in Desk.")
+            frappe.throw("Please set up an email account in Administration.")
         return account_request.name
     else:
         req = frappe.get_doc("Account Request", is_login, ignore_permissions=True)
@@ -251,7 +251,7 @@ def send_otp(email, login):
             req.send_otp()
         except:
             pass
-            # frappe.throw("Please setup an email account in Desk.")
+            # frappe.throw("Please set up an email account in Administration.")
         return is_login
 
 
@@ -466,19 +466,15 @@ def disk_settings(**kwargs):
     settings.save()
 
 
-WHITELISTED_DOMAINS = [
-    "https://gameplan.frappe.cloud",
-    "https://frappecloud.com",
-    "https://frappe.io",
-    "https://cloud.frappe.io",
-]
+# Sites that may show Drive inside their own pages. None: only this site itself.
+WHITELISTED_DOMAINS = []
 
 
 def after_request(request):
     try:
         if request.path.startswith("/drive/") or request.path.startswith("/api/method/"):
             frappe.local.response_headers["Content-Security-Policy"] = (
-                f"frame-ancestors {' '.join(WHITELISTED_DOMAINS)} 'self'"
+                " ".join(["frame-ancestors", *WHITELISTED_DOMAINS, "'self'"])
             )
             if "X-Frame-Options" in frappe.local.response_headers:
                 del frappe.local.response_headers["X-Frame-Options"]

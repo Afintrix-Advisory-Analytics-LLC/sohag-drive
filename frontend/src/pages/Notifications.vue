@@ -53,7 +53,7 @@ import { ref, h, watch } from "vue"
 import { formatTimeAgo } from "@vueuse/core"
 import { createResource, Avatar, ListView, TabButtons } from "frappe-ui"
 import { useStore } from "vuex"
-import { formatDate } from "@/utils/format"
+import { formatDate, siteTime } from "@/utils/format"
 import emitter from "@/emitter"
 import LucideInbox from "~icons/lucide/inbox"
 
@@ -119,7 +119,7 @@ const notifications = createResource({
   },
   onSuccess(data) {
     data.forEach((item) => {
-      item.relativeTime = formatTimeAgo(new Date(item.creation))
+      item.relativeTime = formatTimeAgo(siteTime(item.creation))
       item.creation = formatDate(item.creation)
     })
   },

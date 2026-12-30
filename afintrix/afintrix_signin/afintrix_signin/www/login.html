@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Afintrix - Login</title>
+	<link rel="icon" href="{{ afx_assets }}/favicon.png" type="image/png">
+	<style>{% include "templates/includes/afx_signin.css" %}</style>
+</head>
+<body style="margin:0">
+<div class="afx-a">
+	<aside class="afx-a-brand">
+		<div class="afx-a-pitch">
+			<p class="afx-a-tagline">Financial Oversight, Governance, and Business Advisory Support</p>
+			<div class="afx-a-app">
+				<h2>{{ afx.name | e }}</h2>
+				<p>{{ afx.description | e }}</p>
+				<ul class="afx-a-caps">
+					{%- for item in afx.features %}
+					<li>{{ item | e }}</li>
+					{%- endfor %}
+				</ul>
+			</div>
+		</div>
+	</aside>
+
+	<main class="afx-a-main">
+		<div class="afx-a-col">
+			<img class="afx-a-logo" src="{{ afx_assets }}/logo-full.png" alt="Afintrix">
+
+			<section data-view="login" style="width:100%">
+				<div class="afx-a-intro">
+					<h1>Welcome back.</h1>
+					<p>Sign in to your Afintrix workspace.</p>
+				</div>
+				<div class="afx-a-card">
+					<p class="afx-a-lead">Access your {{ afx.noun | e }}.</p>
+					<p class="afx-a-notice">Authorized Afintrix users only.</p>
+					<div class="afx-a-form">
+						<div class="afx-a-msg" data-msg role="alert" hidden></div>
+						{%- if not disable_user_pass_login or ldap_settings %}
+						<form id="afx-login" method="post" action="/api/method/login">
+							<div class="afx-a-field">
+								<label for="login_email">Username</label>
+								<input id="login_email" name="usr" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus required data-empty="Enter your username."{% if not afx_username %} placeholder="name@afintrix.com"{% endif %}>
+							</div>
+							<div class="afx-a-field">
+								<label for="login_password">Password</label>
+								<div class="afx-a-pw">
+									<input id="login_password" name="pwd" type="password" autocomplete="current-password" required data-empty="Enter your password.">
+									<button type="button" class="afx-a-toggle" aria-controls="login_password" aria-pressed="false">Show</button>
+								</div>
+							</div>
+							{%- if not disable_user_pass_login %}
+							<div class="afx-a-row"><a href="#forgot">Forgot password?</a></div>
+							<button type="submit" class="afx-a-btn">Sign in</button>
+							{%- endif %}
+							{%- if ldap_settings and ldap_settings.enabled %}
+							<button type="submit" class="afx-a-btn afx-a-btn--alt" data-ldap="{{ ldap_settings.method | e }}">Sign in with LDAP</button>
+							{%- endif %}
+						</form>
+						{%- endif %}
+						{%- if provider_logins %}
+						<p class="afx-a-or">or</p>
+						{%- for provider in provider_logins %}
+						<a class="afx-a-btn afx-a-btn--alt" href="{{ provider.auth_url | e }}">{{ provider.icon or "" }} Sign in with {{ provider.provider_name | e }}</a>
+						{%- endfor %}
+						{%- endif %}
+					</div>
+				</div>
+			</section>
+
+			<section data-view="forgot" style="width:100%" hidden>
+				<div class="afx-a-intro"><h1>Reset Your Password</h1></div>
+				<div class="afx-a-card">
+					<p class="afx-a-lead">Enter your email. We will send a reset link to the email address on your account.</p>
+					<form class="afx-a-form" id="afx-forgot" method="post">
+						<div class="afx-a-msg" data-msg role="alert" hidden></div>
+						<div class="afx-a-field">
+							<label for="forgot_email">Email</label>
+							<input id="forgot_email" type="email" autocomplete="username" required data-empty="Enter your email.">
+						</div>
+						<button type="submit" class="afx-a-btn">Send reset link</button>
+					</form>
+				</div>
+				<a class="afx-a-back" href="#login">Back to sign-in</a>
+			</section>
+
+			{%- if login_with_email_link %}
+			<section data-view="login-with-email-link" style="width:100%" hidden>
+				<div class="afx-a-intro"><h1>Sign In With Email Link</h1></div>
+				<div class="afx-a-card">
+					<p class="afx-a-lead">We will email you a one-time sign-in link.</p>
+					<form class="afx-a-form" id="afx-link" method="post">
+						<div class="afx-a-msg" data-msg role="alert" hidden></div>
+						<div class="afx-a-field">
+							<label for="link_email">Email</label>
+							<input id="link_email" type="email" autocomplete="username" required data-empty="Enter your email.">
+						</div>
+						<button type="submit" class="afx-a-btn">Send sign-in link</button>
+					</form>
+				</div>
+				<a class="afx-a-back" href="#login">Back to sign-in</a>
+			</section>
+			{%- endif %}
+
+			<section data-view="verify" style="width:100%" hidden>
+				<div class="afx-a-intro"><h1>Verify Your Sign-In</h1></div>
+				<div class="afx-a-card">
+					<p class="afx-a-lead" id="afx-prompt"></p>
+					<form class="afx-a-form" id="afx-verify" method="post">
+						<div class="afx-a-msg" data-msg role="alert" hidden></div>
+						<div class="afx-a-field">
+							<label for="login_token">Verification code</label>
+							<input id="login_token" type="text" inputmode="numeric" autocomplete="one-time-code" required data-empty="Enter the verification code.">
+						</div>
+						<button type="submit" class="afx-a-btn">Verify</button>
+					</form>
+				</div>
+				<a class="afx-a-back" href="#login">Back to sign-in</a>
+			</section>
+
+			<footer class="afx-a-foot">
+				<p>Copyright &copy; 2026 Afintrix Advisory Analytics &middot; Powered by Afintrix</p>
+				<nav aria-label="Policies">
+					<a href="https://afintrix.com/privacy-policy-and-data-use-disclaimer/" target="_blank" rel="noopener noreferrer">Privacy Policy And Data Use Disclaimer</a>
+					<a href="https://afintrix.com/terms-of-service-policy/" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+					<a href="https://afintrix.com/cookies-and-tracking-technologies-policy/" target="_blank" rel="noopener noreferrer">Cookies and Tracking Technologies</a>
+					<a href="https://afintrix.com/accessibility-statement-policy/" target="_blank" rel="noopener noreferrer">Accessibility Statement</a>
+				</nav>
+			</footer>
+		</div>
+	</main>
+</div>
+
+<script>
+(function () {
+	const csrf = {{ afx_csrf | tojson }};
+	const GENERIC = "Something went wrong. Try again.";
+	const views = document.querySelectorAll("[data-view]");
+	const byId = (id) => document.getElementById(id);
+	let tmpId = null;
+
+	function show(name) {
+		if (name === "verify" && !tmpId) name = "login";
+		if (!Array.from(views).some((view) => view.dataset.view === name)) name = "login";
+		const typed = byId("login_email") ? byId("login_email").value.trim() : "";
+		views.forEach((view) => {
+			view.hidden = view.dataset.view !== name;
+			if (view.hidden) return;
+			const email = view.querySelector('input[type="email"]');
+			if (email && !email.value && typed.includes("@")) email.value = typed;
+			message(view, "");
+			const first = view.querySelector("input");
+			if (first) first.focus();
+		});
+	}
+
+	function message(view, text, kind) {
+		const box = view.querySelector("[data-msg]");
+		box.hidden = !text;
+		box.className = "afx-a-msg afx-a-msg--" + (kind || "error");
+		box.textContent = text;
+	}
+
+	function plain(html) {
+		return new DOMParser().parseFromString(String(html || ""), "text/html").body.textContent.trim();
+	}
+
+	function safeUrl(value) {
+		if (!value) return "";
+		try {
+			const url = new URL(value, location.origin);
+			return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url.href : "";
+		} catch (e) {
+			return "";
+		}
+	}
+
+	function serverMessage(data) {
+		try {
+			return JSON.parse(data._server_messages).map((item) => {
+				try { return plain(JSON.parse(item).message); } catch (e) { return plain(item); }
+			}).filter(Boolean).join(" ");
+		} catch (e) {
+			return "";
+		}
+	}
+
+	async function call(method, args) {
+		const headers = { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" };
+		if (csrf) headers["X-Frappe-CSRF-Token"] = csrf;
+		const response = await fetch("/api/method/" + method, {
+			method: "POST",
+			headers,
+			body: new URLSearchParams(args),
+			credentials: "same-origin",
+		});
+		const data = await response.json().catch(() => ({}));
+		return { ok: response.ok, status: response.status, data };
+	}
+
+	function finish(data) {
+		const wanted = safeUrl(new URLSearchParams(location.search).get("redirect-to"));
+		if (data.message === "Password Reset") {
+			location.href = safeUrl(data.redirect_to) || "/";
+		} else if (data.message === "No App") {
+			let last = "";
+			try {
+				last = safeUrl(localStorage.getItem("last_visited"));
+				localStorage.removeItem("last_visited");
+			} catch (e) { last = ""; }
+			if (last && new URL(last).pathname === "/login") last = "";
+			location.href = last || wanted || safeUrl(data.redirect_to) || safeUrl(data.home_page) || "/";
+		} else {
+			location.href = wanted || safeUrl(data.home_page) || "/";
+		}
+	}
+
+	function signedIn(view, result, wrong) {
+		const data = result.data;
+		if (result.ok && data.verification && data.message !== "Logged In") {
+			const check = data.verification;
+			tmpId = data.tmp_id;
+			byId("afx-prompt").textContent = plain(check.prompt) || (check.setup
+				? "Enter the code from your authenticator app."
+				: "The verification code was not sent. Contact your administrator.");
+			if (location.hash === "#verify") show("verify");
+			else location.hash = "#verify";
+			return false;
+		}
+		if (result.ok && ["Logged In", "No App", "Password Reset"].includes(data.message)) {
+			finish(data);
+			return true;
+		}
+		message(view, result.status === 401 ? wrong : serverMessage(data) || GENERIC);
+		return false;
+	}
+
+	function on(id, run) {
+		const form = byId(id);
+		if (!form) return;
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			const view = form.closest("[data-view]");
+			const button = event.submitter || form.querySelector('[type="submit"]');
+			let leaving = false;
+			message(view, "");
+			button.disabled = true;
+			try {
+				leaving = await run(view, button);
+			} catch (e) {
+				message(view, "The server could not be reached. Try again.");
+			}
+			if (!leaving) button.disabled = false;
+		});
+	}
+
+	on("afx-login", async (view, button) => {
+		const args = { usr: byId("login_email").value.trim(), pwd: byId("login_password").value };
+		const result = await call(button.dataset.ldap || "login", args);
+		return signedIn(view, result, "Sign-in failed. Check your credentials and try again.");
+	});
+
+	on("afx-verify", async (view) => {
+		const result = await call("login", { otp: byId("login_token").value.trim(), tmp_id: tmpId });
+		return signedIn(view, result, "The code is not correct or has expired. Try again.");
+	});
+
+	on("afx-forgot", async (view) => {
+		const result = await call("frappe.core.doctype.user.user.reset_password", { user: byId("forgot_email").value.trim() });
+		if (result.ok || result.status === 404) {
+			message(view, "If this email has an account, we have sent reset instructions to it.", "info");
+		} else {
+			message(view, serverMessage(result.data) || GENERIC);
+		}
+	});
+
+	on("afx-link", async (view) => {
+		const result = await call("frappe.www.login.send_login_link", { email: byId("link_email").value.trim() });
+		if (result.ok || result.status === 404) {
+			message(view, "If this email has an account, we have sent a sign-in link to it.", "info");
+		} else {
+			message(view, serverMessage(result.data) || GENERIC);
+		}
+	});
+
+	document.querySelectorAll(".afx-a-toggle").forEach((button) => {
+		const input = button.parentNode.querySelector("input");
+		button.addEventListener("click", () => {
+			const hidden = input.type === "password";
+			input.type = hidden ? "text" : "password";
+			button.textContent = hidden ? "Hide" : "Show";
+			button.setAttribute("aria-pressed", hidden ? "true" : "false");
+		});
+	});
+	document.querySelectorAll("input[data-empty]").forEach((input) => {
+		input.addEventListener("invalid", () => {
+			input.setCustomValidity(input.validity.valueMissing ? input.dataset.empty : "");
+		});
+		input.addEventListener("input", () => input.setCustomValidity(""));
+	});
+
+	addEventListener("hashchange", () => show(location.hash.slice(1) || "login"));
+	show(location.hash.slice(1) || "login");
+})();
+</script>
+</body>
+</html>

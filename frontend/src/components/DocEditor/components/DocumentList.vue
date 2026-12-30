@@ -106,6 +106,6 @@ export default {
   padding: 0.2rem 0.4rem;
 }
 .item.is-selected {
-  border-color: #000;
+  border-color: #0E1340;
 }
 </style>

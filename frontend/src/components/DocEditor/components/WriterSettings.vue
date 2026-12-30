@@ -55,7 +55,7 @@
                     type="select"
                     label="Font Size"
                     :options="fontSizeOptions"
-                    :description="'Set the font size  of the editor (px).'"
+                    :description="'Set the font size of the editor (px).'"
                   />
                   <FormControl
                     v-model="settings.line_height"

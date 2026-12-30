@@ -1,0 +1,13 @@
+{% extends "templates/afx_page.html" %}
+{% block title %}My Account{% endblock %}
+{% block heading %}My Account{% endblock %}
+{% block sub %}<p>{{ account.full_name | e }}</p>{% endblock %}
+{% block card %}
+<p class="afx-a-lead">{{ account.email | e }}</p>
+<a class="afx-a-btn" href="/drive">Open My Files</a>
+<a class="afx-a-btn afx-a-btn--alt" href="/update-password">Change Password</a>
+{% if is_owner %}
+<a class="afx-a-btn afx-a-btn--alt" href="/desk">Administration</a>
+{% endif %}
+{% endblock %}
+{% block after_card %}<a class="afx-a-back" href="/logout">Sign Out</a>{% endblock %}

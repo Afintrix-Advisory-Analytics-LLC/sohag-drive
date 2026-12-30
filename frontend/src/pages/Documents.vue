@@ -4,7 +4,7 @@
     :icon="LucideFileText"
     :empty="{
       icon: LucideFileText,
-      title: `Nothing here`,
+      title: `Nothing Here`,
       description: `You haven't created documents yet.`,
     }"
   />

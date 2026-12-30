@@ -32,7 +32,7 @@
                 class="flex h-7 w-full items-center gap-2 rounded-sm px-2 py-1 focus-visible:outline-none"
                 :class="[
                   activeTab?.label == tab.label
-                    ? 'bg-surface-gray-4'
+                    ? 'bg-surface-selected'
                     : 'hover:bg-surface-gray-2',
                 ]"
                 @click="activeTab = tab"

@@ -3,12 +3,12 @@ import FrappeDriveLogo from "./FrappeDriveLogo.vue";
 import { createApp } from "vue";
 
 DRIVE_UPLOADER = {
-  label: "Drive",
+  label: "Shared Files",
   icon: FrappeDriveLogo,
   action: async ({ dialog, uploader, ...obj }) => {
     dialog.hide();
     const d = new frappe.ui.Dialog({
-      title: "Upload from Frappe Drive",
+      title: "Upload from Shared Files",
       primary_action_label: "Upload",
       primary_action() {
         file = component.selected_node;

@@ -19,6 +19,6 @@ span[data-comment-id]:not([data-resolved="true"]) {
 
 span[data-comment-id]:not([data-resolved="true"]):hover,
 span[data-comment-id]:not([data-resolved="true"]).active {
-  background: rgba(250, 204, 21, 0.4);
+  background: var(--ax-warn-tint);
 }
 

@@ -1,0 +1,368 @@
+#desk-dock {
+	display: none !important;
+}
+
+.afx-topbar {
+	padding: 0 24px;
+}
+
+.afx-topbar-left {
+	flex: 1 1 auto;
+	gap: 12px;
+}
+
+.afx-topbar-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 1 420px;
+	min-width: 0;
+	height: 36px;
+	padding: 0 12px;
+	font-family: var(--afx-f-body);
+	font-size: 13px;
+	color: var(--ax-muted);
+	background: var(--ax-field);
+	border: 1px solid var(--ax-field-line);
+	border-radius: var(--ax-r-field);
+	cursor: pointer;
+	transition: border-color 0.2s var(--ax-ease);
+}
+
+.afx-topbar-search:hover {
+	border-color: var(--ax-field-hover);
+}
+
+.afx-topbar-search .icon {
+	flex: none;
+	margin: 0;
+	width: 16px;
+	height: 16px;
+}
+
+.afx-topbar-btn,
+.afx-topbar-search {
+	outline: none;
+}
+
+.afx-topbar-btn:focus-visible,
+.afx-topbar-search:focus-visible,
+.afx-rail-item:focus-visible {
+	box-shadow: 0 0 0 3px var(--ax-focus-ring);
+}
+
+.afx-topbar-btn {
+	position: relative;
+}
+
+.afx-topbar-btn .afx-bell-dot {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ax-gold);
+}
+
+.body-sidebar-container > .sidebar-panel {
+	left: 0 !important;
+	pointer-events: auto;
+}
+
+.page-head,
+.page-head > .container {
+	height: auto;
+}
+
+.page-head .page-head-content {
+	height: auto;
+	min-height: 64px;
+	margin: 0;
+	padding: 12px 0;
+	align-items: center;
+}
+
+.page-head .page-head-content > * {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.page-head .page-title,
+.page-head .title-area,
+.page-head .page-actions,
+.page-head .standard-items-section {
+	margin: 0;
+	padding: 0;
+	align-items: center;
+}
+
+.page-head .title-area {
+	margin-left: 0;
+}
+
+.page-head .standard-actions {
+	margin-right: 0;
+}
+
+.navbar-breadcrumbs ol {
+	align-items: baseline;
+	margin: 0;
+	padding: 0;
+}
+
+.navbar-breadcrumbs ol > li,
+.navbar-breadcrumbs ol > li > a {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ax-muted);
+}
+
+.navbar-breadcrumbs ol > li:last-child,
+.navbar-breadcrumbs ol > li:last-child > a,
+.navbar-breadcrumbs ol > li:last-child > span {
+	font-family: var(--afx-f-head);
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: var(--heading-color);
+}
+
+.page-container:has(.afx-dintro) .navbar-breadcrumbs ol > li:last-child,
+.page-container:has(.afx-dintro) .navbar-breadcrumbs ol > li:last-child > *,
+.page-container:has(.afx-dws) .navbar-breadcrumbs ol > li:last-child,
+.page-container:has(.afx-dws) .navbar-breadcrumbs ol > li:last-child > * {
+	font-family: var(--afx-f-body);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--ax-muted);
+}
+
+.page-body.container {
+	padding: 0 24px 32px;
+}
+
+.page-body .layout-main {
+	margin: 0;
+	gap: 24px;
+}
+
+.page-body .layout-main-section-wrapper {
+	padding: 16px 0 0;
+}
+
+.page-body .layout-side-section {
+	padding: 16px 0 0;
+}
+
+.layout-main-section.layout-main-list {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.afx-dintro {
+	padding: 8px 0 16px;
+	background: transparent;
+	border: 0;
+}
+
+.layout-main-list .page-form {
+	padding: 0 0 16px;
+}
+
+.layout-main-list .page-form .standard-filter-section,
+.layout-main-list .page-form .filter-section {
+	margin: 0;
+	padding: 0;
+}
+
+.layout-main-list .frappe-list {
+	margin: 0;
+	background: var(--ax-surface);
+	border: 1px solid var(--ax-line);
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--ax-shadow);
+	overflow: hidden;
+}
+
+.layout-main-list .list-paging-area {
+	margin: 0;
+	padding: 12px 0;
+	background: transparent;
+	border: 0;
+}
+
+.form-tabs-list {
+	margin-bottom: 16px;
+}
+
+.form-tabs-list .form-tabs {
+	padding: 0;
+}
+
+.form-footer {
+	margin: 0;
+	padding: 16px 0 0;
+}
+
+.form-footer .after-save {
+	padding: 0;
+}
+
+.comment-box {
+	padding: 16px;
+}
+
+.form-sidebar {
+	background: var(--ax-surface);
+	border: 1px solid var(--ax-line);
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--ax-shadow);
+	overflow: hidden;
+}
+
+.form-sidebar .sidebar-section,
+.form-sidebar .form-sidebar-items,
+.form-sidebar > * {
+	margin: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.form-sidebar > * + * {
+	border-top: 1px solid var(--ax-line-soft);
+}
+
+.afx-dws {
+	padding: 8px 0 32px;
+}
+
+.afx-dws h1 {
+	margin: 8px 0 16px;
+	font-family: var(--afx-f-head);
+	font-size: 28px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--heading-color);
+}
+
+.afx-dws-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.afx-dws-links a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--heading-color);
+	background: var(--ax-surface);
+	border: 1px solid var(--ax-line);
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--ax-shadow);
+	text-decoration: none;
+	transition: border-color 0.2s var(--ax-ease);
+}
+
+.afx-dws-links a:hover {
+	border-color: var(--ax-blue);
+}
+
+.afx-dws-links .icon {
+	flex: none;
+	margin: 0;
+	width: 16px;
+	height: 16px;
+	color: var(--ax-muted);
+}
+
+.codex-editor .ce-paragraph.widget {
+	padding: 4px 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.codex-editor .ce-paragraph a {
+	font-weight: 500;
+	color: var(--heading-color);
+	text-decoration: none;
+}
+
+.codex-editor .ce-paragraph a:hover {
+	text-decoration: underline;
+}
+
+[id^="page-Workspaces"] .layout-main-section,
+#page-Workspaces .layout-main-section {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+#page-Workspaces .layout-main,
+#page-Workspaces .layout-main-section-wrapper,
+#page-Workspaces .layout-main-section,
+#page-Workspaces .codex-editor__redactor,
+#page-Workspaces .ce-block__content {
+	max-width: none;
+}
+
+.widget.links-widget-box {
+	padding: 16px;
+	background: var(--ax-surface);
+}
+
+.widget.links-widget-box .link-item {
+	padding: 4px 0;
+}
+
+.layout-main-section.afx-has-dws {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+.layout-main-section.afx-has-dws > :not(.afx-dws) {
+	display: none !important;
+}
+
+.search-dialog .modal-header input,
+.search-dialog .modal-header input:focus,
+.modal .awesomplete #navbar-modal-search,
+.modal .awesomplete #navbar-modal-search:focus {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+
+@media (max-width: 767px) {
+	.afx-topbar {
+		padding: 0 16px;
+	}
+	.page-body.container,
+	.page-head > .container {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
+#page-Workspaces .layout-main-section {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+[data-theme="dark"] .avatar .avatar-frame.standard-image {
+	color: var(--heading-color) !important;
+}

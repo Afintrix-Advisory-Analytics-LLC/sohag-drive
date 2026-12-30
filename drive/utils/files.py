@@ -70,7 +70,7 @@ class FileManager:
         root = self.site_folder.resolve()
         full_path = (root / path).resolve()
         if not full_path.is_relative_to(root):
-            frappe.throw("This file is outside Drive's storage.", frappe.PermissionError)
+            frappe.throw("This file is outside the file storage.", frappe.PermissionError)
         return full_path
 
     def get_bucket(self, team):

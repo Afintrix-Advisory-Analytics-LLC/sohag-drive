@@ -17,7 +17,7 @@
         v-model="generalSettings.root_folder"
         label="Root Folder Name"
         placeholder="/"
-        description="Where to store Drive files, defaults to the root folder."
+        description="Where to store files, defaults to the root folder."
       />
       <FormControl
         v-model="generalSettings.team_prefix"

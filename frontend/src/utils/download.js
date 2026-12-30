@@ -9,15 +9,22 @@ import globalStyle from "@/index.css?inline"
 
 async function getPdfFromDoc(entity_name) {
   const res = await fetch(
-    `/api/method/drive.api.files.get_file_content?entity_name=${entity_name}`
+    `/api/method/drive.api.permissions.get_entity_with_permissions?entity_name=${entity_name}`
   )
-  const raw_html = (await res.json()).message
+  const raw_html = (await res.json()).message.raw_content || ""
   const content = `
           <!DOCTYPE html>
           <html>
             <head>
               <style>${globalStyle}</style>
               <style>${editorStyle}</style>
+              <style>
+                .ProseMirror { font-family: "Poppins", sans-serif; font-weight: 400; line-height: 1.6; }
+                .ProseMirror :is(p, li, td, th) { color: #393A56; }
+                .ProseMirror ul > li { list-style: disc outside; }
+                .ProseMirror ol > li { list-style: decimal outside; }
+                .ProseMirror :is(h1, h2, h3, h4) { font-family: "Montserrat", sans-serif; color: #121CA4; }
+              </style>
             </head>
             <body>
               <div class="ProseMirror prose-sm" style='padding-left: 40px; padding-right: 40px; padding-top: 20px; padding-bottom: 20px; margin: 0;'>
@@ -39,9 +46,9 @@ export function entitiesDownload(team, entities, transfer = false) {
       }
       // BROKEN
       return fetch(
-        `/api/method/drive.api.files.get_file_content?entity_name=${entities[0].name}`
+        `/api/method/drive.api.permissions.get_entity_with_permissions?entity_name=${entities[0].name}`
       ).then(async (data) => {
-        const raw_html = (await data.json()).message
+        const raw_html = (await data.json()).message.raw_content || ""
         printDoc(raw_html)
       })
     }
@@ -65,7 +72,7 @@ export function entitiesDownload(team, entities, transfer = false) {
         return Promise.all(promises)
       })
     } else if (entity.document) {
-      const content = await getPdfFromDoc(entities[0].name)
+      const content = await getPdfFromDoc(entity.name)
       parentFolder.file(entity.title + ".pdf", content)
     } else {
       const fileContent = await get_file_content(entity)
@@ -82,13 +89,13 @@ export function entitiesDownload(team, entities, transfer = false) {
     .then(async function (content) {
       var downloadLink = document.createElement("a")
       downloadLink.href = URL.createObjectURL(content)
-      downloadLink.download = "Drive Download " + +new Date() + ".zip"
+      downloadLink.download = "Afintrix Download " + +new Date() + ".zip"
 
       document.body.appendChild(downloadLink)
 
       downloadLink.click()
       document.body.removeChild(downloadLink)
-      document.getElementById(t).remove()
+      document.getElementById(t)?.remove()
     })
     .catch(console.error)
 }
@@ -125,7 +132,7 @@ function temp(team, entity_name, parentZip) {
             return temp(team, entity.name, folder)
           }
           if (entity.document) {
-            getPdfFromDoc(entity.name).then((content) =>
+            return getPdfFromDoc(entity.name).then((content) =>
               parentZip.file(entity.title + ".pdf", content)
             )
           } else {

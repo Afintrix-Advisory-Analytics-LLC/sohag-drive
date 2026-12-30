@@ -36,7 +36,7 @@ class AccountRequest(Document):
     def send_otp(self):
         frappe.sendmail(
             recipients=self.email,
-            subject="Frappe Drive - OTP",
+            subject="Your Verification Code",
             template="otp",
             args={"otp": self.otp},
             now=True,

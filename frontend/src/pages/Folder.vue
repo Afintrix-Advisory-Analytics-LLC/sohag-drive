@@ -4,7 +4,7 @@
     :get-entities="getFolderContents"
     :empty="{
       icon: LucideFolderClosed,
-      title: 'No files added yet',
+      title: 'No Files Added Yet',
     }"
   />
 </template>
@@ -45,7 +45,7 @@ setCache(getFolderContents, ["folder", props.entityName])
 
 const onSuccess = (entity) => {
   if (router.currentRoute.value.params.entityName !== entity.name) return
-  document.title = "Folder - " + entity.title
+  document.title = entity.title + " - Afintrix"
   setBreadCrumbs(entity)
   updateURLSlug(entity.title)
 }

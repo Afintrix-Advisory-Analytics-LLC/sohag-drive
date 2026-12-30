@@ -53,7 +53,7 @@ const open = ref(true)
 
 const dialogData = computed(() => {
   const itemString =
-    props.entities.length === 1 ? "an item" : `${props.entities.length} items`
+    props.entities.length === 1 ? "an Item" : `${props.entities.length} Items`
   const MAP = {
     restore: {
       title: `Restore ${itemString}`,
@@ -73,7 +73,7 @@ const dialogData = computed(() => {
         label: "Restore",
         iconLeft: LucideRotateCcw,
       },
-      toastMessage: `Restored ${itemString}.`,
+      toastMessage: `Restored ${itemString.toLowerCase()}.`,
     },
     remove: {
       title: `Move ${itemString} to Trash`,
@@ -97,7 +97,7 @@ const dialogData = computed(() => {
           ])
         )
       },
-      toastMessage: `Moved ${itemString} to Trash.`,
+      toastMessage: `Moved ${itemString.toLowerCase()} to Trash.`,
     },
     d: {
       title: `Delete ${itemString}`,
@@ -105,27 +105,27 @@ const dialogData = computed(() => {
       message:
         " will be deleted - you can no longer access it.<br/><br/> <span class=font-semibold>This is an irreversible action.<span>",
       button: {
-        label: "Delete — forever.",
+        label: "Delete Forever",
         theme: "red",
         iconLeft: LucideTrash,
         variant: "solid",
       },
-      toastMessage: `Deleted ${itemString}.`,
+      toastMessage: `Deleted ${itemString.toLowerCase()}.`,
     },
     "cta-recents": {
-      title: "Are you sure?",
+      title: "Are You Sure?",
       message: "All your recently viewed files will be cleared.",
       button: { label: "Clear" },
       resource: clearRecent,
     },
     "cta-favourites": {
-      title: "Are you sure?",
-      message: "All your favourite items will be cleared.",
+      title: "Are You Sure?",
+      message: "All your favorite items will be cleared.",
       button: { label: "Clear" },
       resource: toggleFav,
     },
     "cta-trash": {
-      title: "Clear your Trash",
+      title: "Clear Your Trash",
       message:
         "All items in your Trash will be deleted forever. <br/><br/> <span class=font-semibold>This is an irreversible process.</span>",
       button: { label: "Delete", variant: "solid", iconLeft: LucideTrash },

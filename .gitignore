@@ -12,3 +12,10 @@ experiments/*
 *log.json
 .env
 build/
+# Private values and leftovers of a local run
+*.env
+!.env.example
+*.pem
+*.key
+site_config.json
+afintrix/afintrix_signin/afintrix_signin/public/dist/

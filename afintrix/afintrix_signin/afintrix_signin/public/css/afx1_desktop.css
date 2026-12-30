@@ -1,0 +1,70 @@
+.desktop-wrapper > .desktop-navbar,
+.desktop-navbar {
+	display: none !important;
+}
+
+.desktop-wrapper {
+	padding-top: 8px;
+}
+
+.desktop-icon .icon-title {
+	font-family: var(--afx-f-body);
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--afx-ink-2);
+}
+
+.desktop-container .desktop-icon .icon-container,
+.desktop-modal .desktop-icon .icon-container {
+	background: var(--afx-brand);
+	border-radius: var(--ax-r-field);
+	display: grid;
+	place-items: center;
+	box-shadow: var(--afx-sh-1);
+	transition: transform 0.12s var(--ax-ease), box-shadow 0.12s var(--ax-ease);
+}
+
+.desktop-container .desktop-icon:hover .icon-container,
+.desktop-modal .desktop-icon:hover .icon-container {
+	transform: translateY(-2px);
+	box-shadow: var(--afx-sh-2);
+}
+
+.desktop-container .desktop-icon .icon-container > .icon,
+.desktop-container .desktop-icon .icon-container > svg,
+.desktop-modal .desktop-icon .icon-container > .icon,
+.desktop-modal .desktop-icon .icon-container > svg {
+	width: 26px;
+	height: 26px;
+	stroke: var(--ax-on-fill);
+	fill: none;
+	color: var(--ax-on-fill);
+}
+
+.desktop-container .desktop-icon .icon-container.folder-icon,
+.desktop-modal .desktop-icon .icon-container.folder-icon {
+	background: var(--afx-brand-050);
+	border: 1px solid var(--afx-brand-100);
+	box-shadow: none;
+}
+
+.desktop-container .icon-container.folder-icon .desktop-icon .icon-container,
+.desktop-modal .icon-container.folder-icon .desktop-icon .icon-container {
+	background: var(--afx-brand);
+	border-radius: 7px;
+	box-shadow: none;
+}
+
+.desktop-icon .icon-container img.app-icon {
+	display: none;
+}
+
+.desktop-icon:hover .icon-title {
+	color: var(--afx-navy);
+}
+
+.desktop-modal .modal-content,
+.desktop-modal .modal-body {
+	background: var(--afx-panel);
+	border-radius: var(--ax-r-field);
+}

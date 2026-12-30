@@ -4,6 +4,13 @@ import { createResource } from "frappe-ui"
 import Dummy from "@/pages/Dummy.vue"
 import { getTeams, translate } from "@/resources/files"
 
+function signIn(to) {
+  if (store.getters.isLoggedIn) return "/"
+  const target = to.query["redirect-to"] || "/drive"
+  window.location.replace("/login?redirect-to=" + encodeURIComponent(target))
+  return false
+}
+
 function clearStore() {
   store.commit("setActiveEntity", null)
 }
@@ -19,31 +26,29 @@ const manageBreadcrumbs = (to) => {
 }
 async function setRootBreadCrumb(to) {
   if (store.getters.isLoggedIn) {
-    document.title = __(to.name)
+    document.title = __(PAGE_NAMES[to.name] || to.name) + " - Afintrix"
     if (to.name !== "Team")
       store.commit("setBreadcrumbs", [
-        { label: __(to.name), name: to.name, route: to.path },
+        { label: __(PAGE_NAMES[to.name] || to.name), name: to.name, route: to.path },
       ])
   }
 }
+
+const PAGE_NAMES = { Favourites: "Favorites", Slides: "Presentations" }
 
 const routes = [
   {
     path: "/signup",
     name: "Signup",
     component: () => import("@/pages/LoginSignup.vue"),
-    beforeEnter: () => {
-      if (store.getters.isLoggedIn) return "/"
-    },
+    beforeEnter: signIn,
     meta: { allowGuest: true },
   },
   {
     path: "/login",
     name: "Login",
     component: () => import("@/pages/LoginSignup.vue"),
-    beforeEnter: () => {
-      if (store.getters.isLoggedIn) return "/"
-    },
+    beforeEnter: signIn,
     meta: { allowGuest: true },
   },
   {

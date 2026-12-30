@@ -77,7 +77,7 @@ export const apps = createResource({
       {
         name: "frappe",
         logo: "/assets/frappe/images/framework.png",
-        title: "Desk",
+        title: "Administration",
         route: "/app",
       },
     ]

@@ -14,7 +14,7 @@
           <span class="font-medium">{{ current.title }}</span>
         </div>
         <div v-else>
-          This is a automatic snapshot of this document from
+          This is an automatic snapshot of this document from
           {{ formatDate(current.title) }}.
         </div>
         <div class="text-xs text-ink-gray-5">
@@ -330,9 +330,9 @@ if (collab.value) {
   const permanentUserData = new Y.PermanentUserData(doc)
   permanentUserData.setUserMapping(doc, doc.clientID, store.state.user.id)
   const colors = [
-    { light: "#ecd44433", dark: "#ecd444" },
-    { light: "#ee635233", dark: "#ee6352" },
-    { light: "#6eeb8333", dark: "#6eeb83" },
+    { light: "#1E39D633", dark: "#1E39D6" },
+    { light: "#D5AA5533", dark: "#D5AA55" },
+    { light: "#15803D33", dark: "#15803D" },
   ]
   editorExtensions.push(
     Collaboration.configure({

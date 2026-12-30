@@ -1,0 +1,143 @@
+name: afintrix-drive
+
+x-app: &app
+  image: afintrix/drive:latest
+  pull_policy: never
+  restart: unless-stopped
+  networks: [drvnet]
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - logs:/home/frappe/frappe-bench/logs
+  depends_on:
+    configurator: {condition: service_completed_successfully}
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    networks: [drvnet]
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DRIVE_DB_PASSWORD}
+      MARIADB_AUTO_UPGRADE: 1
+    volumes: [db-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD","healthcheck.sh","--connect","--innodb_initialized"]
+      start_period: 15s
+      interval: 5s
+      retries: 20
+
+  redis-cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [drvnet]
+
+  redis-queue:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks: [drvnet]
+    volumes: [redis-queue-data:/data]
+
+  configurator:
+    image: afintrix/drive:latest
+    build: .
+    pull_policy: never
+    restart: on-failure
+    networks: [drvnet]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    entrypoint: ["bash","-c"]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host $$DB_HOST;
+        bench set-config -gp db_port $$DB_PORT;
+        bench set-config -g redis_cache "redis://$$REDIS_CACHE";
+        bench set-config -g redis_queue "redis://$$REDIS_QUEUE";
+        bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
+        bench set-config -gp socketio_port $$SOCKETIO_PORT;
+        bench set-config -g chromium_path /usr/bin/chromium-headless-shell;
+        bench set-config -gp chromium_start_timeout 15;
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      REDIS_CACHE: redis-cache:6379
+      REDIS_QUEUE: redis-queue:6379
+      SOCKETIO_PORT: 9000
+    depends_on:
+      db: {condition: service_healthy}
+
+  signin:
+    image: afintrix/drive:latest
+    pull_policy: never
+    restart: on-failure
+    networks: [drvnet]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    environment:
+      SITE_NAME: drive.afintrix.com
+    command: ["bash", "apps/afintrix_signin/install.sh"]
+    depends_on:
+      configurator:
+        condition: service_completed_successfully
+
+  backend:
+    <<: *app
+    environment:
+      GUNICORN_THREADS: "4"
+      GUNICORN_WORKERS: "2"
+
+  websocket:
+    <<: *app
+    command: ["node","/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+
+  scheduler:
+    <<: *app
+    command: ["bench","schedule"]
+
+  queue-short:
+    <<: *app
+    command: ["bench","worker","--queue","short,default"]
+
+  queue-long:
+    <<: *app
+    command: ["bench","worker","--queue","long,default,short"]
+
+  frontend:
+    image: afintrix/drive:latest
+    pull_policy: never
+    restart: unless-stopped
+    command: ["nginx-entrypoint.sh"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: drive.afintrix.com
+      UPSTREAM_REAL_IP_ADDRESS: 0.0.0.0/0
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "on"
+      PROXY_READ_TIMEOUT: "120"
+      CLIENT_MAX_BODY_SIZE: 500m
+    depends_on: [backend, websocket]
+    networks: [drvnet, dokploy-network]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.afx-drive-web.rule=Host(`drive.afintrix.com`)
+      - traefik.http.routers.afx-drive-web.entrypoints=web
+      - traefik.http.routers.afx-drive-web.middlewares=redirect-to-https@file
+      - traefik.http.routers.afx-drive-web.service=afx-drive
+      - traefik.http.routers.afx-drive-sec.rule=Host(`drive.afintrix.com`)
+      - traefik.http.routers.afx-drive-sec.entrypoints=websecure
+      - traefik.http.routers.afx-drive-sec.tls.certresolver=letsencrypt
+      - traefik.http.routers.afx-drive-sec.service=afx-drive
+      - traefik.http.services.afx-drive.loadbalancer.server.port=8080
+
+volumes: {sites: , logs: , db-data: , redis-queue-data: }
+networks:
+  drvnet: {name: afintrix-drive}
+  dokploy-network: {name: dokploy-network, external: true}

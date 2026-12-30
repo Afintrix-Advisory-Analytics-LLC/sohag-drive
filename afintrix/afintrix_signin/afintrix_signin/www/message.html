@@ -1,0 +1,18 @@
+{% extends "templates/afx_page.html" %}
+{% block title %}{{ title or _("Message") }}{% endblock %}
+{% block heading %}{{ title or _("Message") }}{% endblock %}
+{% block sub %}{% if error_code %}<p>{{ _("Status: {0}").format(error_code) }}</p>{% endif %}{% endblock %}
+{% block card %}
+<div class="afx-a-body">
+{% block message_body %}
+	{% if message %}<div class="afx-a-lead">{{ message }}</div>{% elif title == _("Not Permitted") %}<div class="afx-a-lead">{{ _("Your account does not have access to this page.") }}</div>{% endif %}
+	{% if primary_action %}
+	{% if primary_action.startswith("/login") and frappe.session.user != "Guest" %}
+	<a class="afx-a-btn" href="/">{{ _("Home") }}</a>
+	{% else %}
+	<a class="afx-a-btn" href="{{ primary_action | e }}">{{ primary_label or _("Home") }}</a>
+	{% endif %}
+	{% endif %}
+{% endblock %}
+</div>
+{% endblock %}

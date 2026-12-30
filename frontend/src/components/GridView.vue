@@ -176,6 +176,6 @@ onKeyDown("Escape", (e) => {
 }
 
 .shadow-gray {
-  box-shadow: 0px 0px 0px 2px rgb(161, 159, 159);
+  box-shadow: 0px 0px 0px 2px var(--ax-blue);
 }
 </style>

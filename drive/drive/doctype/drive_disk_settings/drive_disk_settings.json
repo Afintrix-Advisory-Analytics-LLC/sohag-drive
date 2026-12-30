@@ -68,7 +68,7 @@
     },
     {
       "default": "0",
-      "description": "Legacy option.\n<br>\n<br>\nBy default, Drive stores files the way you see it. If this option is checked, the files are store flatly, with randomized names.\n",
+      "description": "Legacy option.\n<br>\n<br>\nBy default, files are stored the way you see them. If this option is checked, the files are store flatly, with randomized names.\n",
       "fieldname": "flat",
       "fieldtype": "Check",
       "label": "Do not mimic folder/file structure"
@@ -107,7 +107,7 @@
     {
       "fieldname": "root_folder",
       "fieldtype": "Data",
-      "label": "Drive Folder"
+      "label": "Storage Folder"
     },
     {
       "default": "team_name",

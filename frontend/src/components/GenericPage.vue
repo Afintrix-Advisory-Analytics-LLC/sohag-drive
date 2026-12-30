@@ -284,7 +284,7 @@ const actionItems = computed(() => {
         important: true,
       },
       {
-        label: "Delete forever",
+        label: "Delete Forever",
         icon: LucideTrash,
         action: () => (dialog.value = "d"),
         isEnabled: () => route.name === "Trash",
@@ -352,7 +352,7 @@ const actionItems = computed(() => {
           !store.state.activeEntity || (!store.state.showInfo && !e.external),
       },
       {
-        label: __("Favourite"),
+        label: __("Favorite"),
         icon: LucideStar,
         action: (entities) => {
           entities.forEach((e) => (e.is_favourite = true))
@@ -365,7 +365,7 @@ const actionItems = computed(() => {
         multi: true,
       },
       {
-        label: __("Unfavourite"),
+        label: __("Remove from Favorites"),
         icon: LucideStar,
         class: "stroke-amber-500 fill-amber-500",
         action: (entities) => {

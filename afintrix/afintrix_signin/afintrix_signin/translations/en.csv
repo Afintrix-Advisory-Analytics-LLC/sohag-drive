@@ -1,0 +1,410 @@
+"Command palette","Command Palette"
+"Jump to","Jump To"
+"View all {0}","View All {0}"
+"No results","No Results"
+"PDF document","PDF Document"
+"Embedded content","Embedded Content"
+"Add web page to sidebar","Add Web Page to Sidebar"
+"Edit question","Edit Question"
+"Edit category","Edit Category"
+"Delete this category?","Delete This Category?"
+"Leave without saving?","Leave Without Saving?"
+"Disable signup","Disable Signup"
+"Log out","Log Out"
+"Scheduling closed","Scheduling Closed"
+"Confirm your action to delete","Confirm Your Action to Delete"
+"No questions yet","No Questions Yet"
+"Page not found","Page Not Found"
+"Time off","Time Off"
+"Log in","Log In"
+"Assign To Users","Assign to Users"
+"Importing your data","Importing Your Data"
+"Toggle error details","Toggle Error Details"
+"Setup Series for transactions","Setup Series for Transactions"
+"Records for following doctypes will be filtered","Records for Following Doctypes Will Be Filtered"
+"Configure search fields","Configure Search Fields"
+"Create your account","Create Your Account"
+"Nothing to restore","Nothing to Restore"
+"Restored with limits","Restored with Limits"
+"Connect mailbox","Connect Mailbox"
+"No issues to fix","No Issues to Fix"
+"Select date format","Select Date Format"
+"No valid tree nodes found in the import file.","No Valid Tree Nodes Found in the Import File."
+"Browser not supported","Browser Not Supported"
+"Password missing in Email Account","Password Missing in Email Account"
+"Checking one moment","Checking One Moment"
+"No access","No Access"
+"More actions","More Actions"
+"No Email Templates found","No Email Templates Found"
+"No notifications configured","No Notifications Configured"
+"No Print Formats found","No Print Formats Found"
+"No document to preview","No Document to Preview"
+"Permissions for this doctype have been customized.","Permissions for This Doctype Have Been Customized."
+"No related settings","No Related Settings"
+"No Workflows found","No Workflows Found"
+"Save the document.","Save the Document."
+"Previous page","Previous Page"
+"Next page","Next Page"
+"Copy file URL to clipboard","Copy File URL to Clipboard"
+"Share {0} with","Share {0} With"
+"No addresses added yet","No Addresses Added Yet"
+"No contacts added yet","No Contacts Added Yet"
+"This feature is brand new and still experimental","This Feature Is Brand New and Still Experimental"
+"This feature is deprecated and may be removed in a future release","This Feature Is Deprecated and May Be Removed in a Future Release"
+"Add attachment","Add Attachment"
+"Share this document with","Share This Document With"
+"Jump to field","Jump to Field"
+"This DocType is deprecated and may be removed in a future release","This DocType Is Deprecated and May Be Removed in a Future Release"
+"No saved layouts yet","No Saved Layouts Yet"
+"Could not generate PDF","Could Not Generate PDF"
+"Try the new navigation","Try the New Navigation"
+"Not found","Not Found"
+"Not permitted","Not Permitted"
+"Please try again","Please Try Again"
+"File too big","File Too Big"
+"This document is locked","This Document Is Locked"
+"No invoices yet","No Invoices Yet"
+"Mark all as read","Mark All as Read"
+"Add to the dock","Add to the Dock"
+"Nothing left to navigate to","Nothing Left to Navigate To"
+"More options","More Options"
+"Print format","Print Format"
+"Select attachments","Select Attachments"
+"No charts or cards yet","No Charts or Cards Yet"
+"Incorrect configuration","Incorrect Configuration"
+"No {0} mail","No {0} Mail"
+"No Kanban Board specified.","No Kanban Board Specified."
+"Kanban Board {0} not found.","Kanban Board {0} Not Found."
+"Could not load groups.","Could Not Load Groups."
+"No cards to group.","No Cards to Group."
+"Nothing to show","Nothing to Show"
+"No data to perform this action","No Data to Perform This Action"
+"This is a background report","This Is a Background Report"
+"Something went wrong","Something Went Wrong"
+"No {0} records yet","No {0} Records Yet"
+"No matching records","No Matching Records"
+"No private workspaces yet","No Private Workspaces Yet"
+"Not in any app","Not in Any App"
+"Add {0} to a module","Add {0} to a Module"
+"How do you want to start?","How Do You Want to Start?"
+"Unsaved changes","Unsaved Changes"
+"Converted from the old Print Format Builder","Converted from the Old Print Format Builder"
+"Could not convert this print format","Could Not Convert This Print Format"
+"Autosave failed","Autosave Failed"
+"New login to the Administrator account","New Login to the Administrator Account"
+"Thank you for your email","Thank You for Your Email"
+"Login with email link","Login with Email Link"
+"Reset your password","Reset Your Password"
+"Security.txt will expire soon!","Security.txt Will Expire Soon!"
+"Set up your authenticator app","Set Up Your Authenticator App"
+"You're invited to join {0}","You're Invited to Join {0}"
+"Your invitation has been cancelled","Your Invitation Has Been Canceled"
+"This invitation has expired","This Invitation Has Expired"
+"Your verification code","Your Verification Code"
+"Authorization error for {}.","Authorization Error for {}."
+"Permitted Documents For User","Permitted Documents for User"
+"Disable Signup for your site","Disable Signup for Your Site"
+"Title of the page","Title of the Page"
+"Makes the page public","Makes the Page Public"
+"URL of the page","URL of the Page"
+"Content type for building the page","Content Type for Building the Page"
+"Meta title for SEO","Meta Title for SEO"
+"Javascript is disabled on your browser","Javascript Is Disabled on Your Browser"
+"Invalid wkhtmltopdf version","Invalid wkhtmltopdf Version"
+"Frappe Framework Version","Platform Version"
+"Frappe","Platform"
+"Frappe Mail","Mail Service"
+"Frappe Mail OAuth Error","Mail Sign-In Error"
+"Frappe Mail Site","Mail Site"
+"Validate Frappe Mail Settings","Validate Mail Settings"
+"Frappe Support","Support"
+"Visit Frappe Support Portal","Contact Support"
+"Frappe page builder using components","Page builder using components"
+"Failed to request login to Frappe Cloud","The sign-in request failed"
+"Update from Frappe Cloud","Update"
+"Fiscal Year (requires ERPNext to be installed)","Fiscal Year"
+"Company Abbreviation (requires ERPNext to be installed)","Company Abbreviation"
+"A Frappe Framework instance can function as an OAuth Client, Resource, or Authorization server. This DocType contains settings related to all three.","This site can act as an OAuth client, resource or authorization server. These settings cover all three."
+"Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Enter static URL parameters here, for example sender=Afintrix, username=afintrix, password=1234."
+"Frappe no longer uses Gravatar because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted.","Gravatar is no longer used because it can disclose hashed email addresses to a third-party service. To fully stop this behavior, existing Gravatar image URLs must be deleted."
+"Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`","Guidelines and policies on vulnerability reporting."
+"Website, email or phone where vulnerabilities can be reported. Defaults to `https://security.frappe.io`","Website, email or phone where vulnerabilities can be reported."
+"Please visit https://frappecloud.com/docs/sites/migrate-an-existing-site#encryption-key for more information.","Contact support@afintrix.com for help."
+"Sub-domain provided by erpnext.com","Sub-domain of this site"
+"Frappe wasn't allowed to read and send your email. Sign in again and allow access to your mail.","This site was not allowed to read and send your email. Sign in again and allow access to your mail."
+"Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again.","This mailbox cannot be connected here. Contact support@afintrix.com."
+"frappectl","Command Line"
+"&copy; Frappe Technologies Pvt. Ltd. and contributors","&copy; Afintrix Advisory Analytics"
+"Setting up Frappe Mail requires you to have an API key and API Secret of your email account. Read more","An API key and API secret of your email account are required."
+"Question bank","Question Bank"
+"Complete your profile","Complete Your Profile"
+"<a href=""https://docs.frappe.io/framework/user/en/api/rest#1-token-based-authentication"" target=""_blank"">
+  Click here to learn about token-based authentication
+</a>","
+  Click here to learn about token-based authentication
+"
+"<div class=""well"">
+    Edit list of Series in the box. Rules:
+    <ul>
+        <li>Each Series Prefix on a new line.</li>
+        <li>Allowed special characters are ""/"" and ""-""</li>
+        <li>
+            Optionally, set the number of digits in the series using dot (.)
+            followed by hashes (#). For example, "".####"" means that the series
+            will have four digits. Default is five digits.
+        </li>
+        <li>
+            You can also use variables in the series name by putting them
+            between (.) dots
+            <br>
+            Supported Variables:
+            <ul>
+                <li><code>.YYYY.</code> - Year in 4 digits</li>
+                <li><code>.YY.</code> - Year in 2 digits</li>
+                <li><code>.MM.</code> - Month</li>
+                <li><code>.DD.</code> - Day of month</li>
+                <li><code>.WW.</code> - Week of the year</li>
+                <li>
+                    <code>.{fieldname}.</code> - fieldname on the document e.g.
+                    <code>branch</code>
+                </li>
+                <li><code>.FY.</code> - Fiscal Year (requires ERPNext to be installed)</li>
+                <li><code>.ABBR.</code> - Company Abbreviation (requires ERPNext to be installed)</li>
+            </ul>
+        </li>
+    </ul>
+    Examples:
+    <ul>
+        <li>INV-</li>
+        <li>INV-10-</li>
+        <li>INVK-</li>
+        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>
+    </ul>
+</div>
+<br>
+","<div class=""well"">
+    Edit list of Series in the box. Rules:
+    <ul>
+        <li>Each Series Prefix on a new line.</li>
+        <li>Allowed special characters are ""/"" and ""-""</li>
+        <li>
+            Optionally, set the number of digits in the series using dot (.)
+            followed by hashes (#). For example, "".####"" means that the series
+            will have four digits. Default is five digits.
+        </li>
+        <li>
+            You can also use variables in the series name by putting them
+            between (.) dots
+            <br>
+            Supported Variables:
+            <ul>
+                <li><code>.YYYY.</code> - Year in 4 digits</li>
+                <li><code>.YY.</code> - Year in 2 digits</li>
+                <li><code>.MM.</code> - Month</li>
+                <li><code>.DD.</code> - Day of month</li>
+                <li><code>.WW.</code> - Week of the year</li>
+                <li>
+                    <code>.{fieldname}.</code> - fieldname on the document e.g.
+                    <code>branch</code>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    Examples:
+    <ul>
+        <li>INV-</li>
+        <li>INV-10-</li>
+        <li>INVK-</li>
+        <li>INV-.YYYY.-.{branch}.-.MM.-.####</li>
+    </ul>
+</div>
+<br>
+"
+"Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=""_blank"" href=""https://qz.io/download/"">Click here to Download and install QZ Tray</a>.<br> <a target=""_blank"" href=""https://erpnext.com/docs/user/manual/en/setting-up/print/raw-printing"">Click here to learn more about Raw Printing</a>.","Error connecting to QZ Tray Application...<br><br> You need to have QZ Tray application installed and running, to use the Raw Print feature.<br><br><a target=""_blank"" href=""https://qz.io/download/"">Click here to Download and install QZ Tray</a>.<br> Click here to learn more about Raw Printing."
+"For help see <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"" rel=""noopener noreferrer"">Client Script API and Examples</a>","For help see Client Script API and Examples"
+"New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.
+<br>
+Public clients are restricted by default.","New line separated list of allowed public client URLs (eg <code>https://afintrix.com</code>), or <code>*</code> to accept all.
+<br>
+Public clients are restricted by default."
+"Could not load the members","Could Not Load the Members"
+"Could not load this workspace","Could Not Load This Workspace"
+"Confirm clearing demo data?","Confirm Clearing Demo Data?"
+"Your workspace is ready","Your Workspace Is Ready"
+"Cannot submit for another user","Cannot Submit for Another User"
+"{0} mentioned you in a comment in {1}","{0} mentioned you in a comment in {1}"
+"{0} mentioned you in a comment","{0} mentioned you in a comment"
+"Set your Password","Set Your Password"
+"Invalid input","Invalid Input"
+"Insufficient attachment limit","Insufficient Attachment Limit"
+"Virtual tables must be virtual fields","Virtual Tables Must Be Virtual Fields"
+"Compilation warning","Compilation Warning"
+"Password requirements not met","Password Requirements Not Met"
+"{0} just impersonated as you. They gave this reason: {1}","{0} Just Impersonated as You. They Gave This Reason: {1}"
+"Security Alert: Your account is being impersonated","Security Alert: Your Account Is Being Impersonated"
+"Invitation to join {0} cancelled","Invitation to Join {0} Canceled"
+"Invitation to join {0} expired","Invitation to Join {0} Expired"
+"You've been invited to join {0}","You've Been Invited to Join {0}"
+"Invalid role","Invalid Role"
+"Invalid app","Invalid App"
+"Pick another title","Pick Another Title"
+"Not your workspace","Not Your Workspace"
+"Pick a module","Pick a Module"
+"Your assignment on {0} {1} has been removed by {2}","{2} removed your assignment on {0} {1}"
+"{0} assigned a new task {1} {2} to you","{0} assigned {1} {2} to you"
+"File backup is ready","File Backup Is Ready"
+"Unsupported file format: {0}","Unsupported File Format: {0}"
+"Error validating ""Ignore User Permissions""","Error Validating ""Ignore User Permissions"""
+"Report limit reached","Report Limit Reached"
+"Error while connecting to email account {0}","Error While Connecting to Email Account {0}"
+"Relay Server URL missing","Relay Server URL Missing"
+"Wrong Fetch From value","Wrong Fetch From Value"
+"Value too big","Value Too Big"
+"Renderer unavailable","Renderer Unavailable"
+"WeasyPrint renderer unavailable","WeasyPrint Renderer Unavailable"
+"Typst block requires the Typst renderer","Typst Block Requires the Typst Renderer"
+"Typst renderer unavailable","Typst Renderer Unavailable"
+"Invalid Typst markup","Invalid Typst Markup"
+"Save a named version","Save a Named Version"
+"Save as snippet","Save as Snippet"
+"Column settings","Column Settings"
+"Merge fields","Merge Fields"
+"Text style","Text Style"
+"Image size","Image Size"
+"No sections yet","No Sections Yet"
+"New updates are available","New Updates Are Available"
+"Failed to print {0} documents","Failed to Print {0} Documents"
+"Chromium renderer unavailable","Chromium Renderer Unavailable"
+"Unsafe SQL query","Unsafe SQL Query"
+"Invalid Typst block","Invalid Typst Block"
+"User {0} has requested for data deletion","User {0} Has Requested for Data Deletion"
+"Your account has been deleted","Your Account Has Been Deleted"
+"We've received your query!","We've Received Your Query!"
+"This site needs a migration","This Site Needs a Migration"
+"No feedback yet","No Feedback Yet"
+"No reviews found","No Reviews Found"
+"No contacts found","No Contacts Found"
+"No assignment rule found","No Assignment Rule Found"
+"Learn about conditions","Learn About Conditions"
+"Make feedback mandatory","Make Feedback Mandatory"
+"Disable global saved replies","Disable Global Saved Replies"
+"Auto update status","Auto Update Status"
+"Outside working hours notice","Outside Working Hours Notice"
+"Prefer knowledge base","Prefer Knowledge Base"
+"Skip email workflow","Skip Email Workflow"
+"No Holiday list found","No Holiday List Found"
+"No members found","No Members Found"
+"Default medium","Default Medium"
+"No charts added","No Charts Added"
+"No new notifications","No New Notifications"
+"Last week","Last Week"
+"Last month","Last Month"
+"Last 3 months","Last 3 Months"
+"Remove primary","Remove Primary"
+"Set as primary","Set as Primary"
+"Add to recipients","Add to Recipients"
+"Select country","Select Country"
+"Replace image","Replace Image"
+"Remove image","Remove Image"
+"Learn more","Learn More"
+"Add condition","Add Condition"
+"Add condition group","Add Condition Group"
+"Account name","Account Name"
+"Share feedback","Share Feedback"
+"Reply from contact","Reply from Contact"
+"Brand name","Brand Name"
+"Auto-close after (Days)","Auto-close After (Days)"
+"From date","From Date"
+"To date","To Date"
+"Invite by email","Invite by Email"
+"New Saved reply Name","New Saved Reply Name"
+"My settings","My Settings"
+"Create new business holiday","Create New Business Holiday"
+"View Assignment rule","View Assignment Rule"
+"Personal mobile no","Personal Mobile No"
+"Replace filter","Replace Filter"
+"Remove filter","Remove Filter"
+"Add filter","Add Filter"
+"Clear all","Clear All"
+"Pin to sidebar","Pin to Sidebar"
+"Make it public","Make It Public"
+"Send reset password email","Send Reset Password Email"
+"Positive first","Positive First"
+"Negative first","Negative First"
+"Clear all filters","Clear All Filters"
+"New article","New Article"
+"Toggle theme","Toggle Theme"
+"Set availability","Set Availability"
+"Keyboard shortcuts","Keyboard Shortcuts"
+"Change status","Change Status"
+"Change priority","Change Priority"
+"Change team","Change Team"
+"Change type","Change Type"
+"Add comment","Add Comment"
+"Assign to me","Assign to Me"
+"Filter by status","Filter by Status"
+"Filter by priority","Filter by Priority"
+"Switch view","Switch View"
+"Clear filters","Clear Filters"
+"No categories available","No Categories Available"
+"Connect your support email","Connect Your Support Email"
+"Create an article","Create an Article"
+"Create & invite a contact","Create & Invite a Contact"
+"No email account found","No Email Account Found"
+"Reset content","Reset Content"
+"New team","New Team"
+"No saved replies found","No Saved Replies Found"
+"Duplicate Saved reply","Duplicate Saved Reply"
+"Title is required","Title Is Required"
+"Confirm overwrite","Confirm Overwrite"
+"Rename team","Rename Team"
+"Current icon","Current Icon"
+"No average metrics","No Average Metrics"
+"No recent activity","No Recent Activity"
+"No feedback","No Feedback"
+"Discard changes?","Discard Changes?"
+"Delete articles","Delete Articles"
+"Delete category?","Delete Category?"
+"Public Views","Public Views"
+"Set status","Set Status"
+"ERPNext is not installed on your site. Please install ERPNext to enable this setting","This setting is not available on this site"
+"No feedback data","No Feedback Data"
+"No team data","No Team Data"
+"No priority data","No Priority Data"
+"No channel data","No Channel Data"
+"No tags used yet","No Tags Used Yet"
+"No tag activity","No Tag Activity"
+"First response time","First Response Time"
+"Team name","Team Name"
+"Policy name","Policy Name"
+"Schedule name","Schedule Name"
+"Assignment rule","Assignment Rule"
+"No field dependency found","No Field Dependency Found"
+"Drive","Files"
+"Drive File","File Record"
+"Drive Team","Team"
+"Drive Team Member","Team Member"
+"Drive Disk Settings","Storage Settings"
+"Drive Settings","User File Settings"
+"Drive Transfer","File Transfer"
+"Drive Desktop Client","Desktop Client"
+"Drive Permission","File Permission"
+"Drive User Invitation","Team Invitation"
+"Drive Entity Activity Log","File Activity Log"
+"Drive Document Version","Document Version"
+"Drive Notification","File Notification"
+"Drive Entity Log","File View Log"
+"Drive Document","Written Document"
+"Drive Tag","File Tag"
+"Drive Favourite","Favorite File"
+"Drive Comment","File Comment"
+"Drive Admin","Files Administrator"
+"Drive User","Files User"
+"Open in Drive","Open in Files"
+"Go to Drive","Go to Files"
+"Manage Drive","Manage Files"
+"Drive Folder","Storage Folder"
+"Drive Files","File Records"
+"Your invitation to join {0} was cancelled by the site administrator. If this was a mistake, reach out to your team to request a new invitation.","Your invitation to join {0} was canceled by the site administrator. If this was a mistake, reach out to your team to request a new invitation."
+"Invitation is cancelled","Invitation Is Canceled"
+"Invitation cancelled successfully","Invitation canceled successfully"

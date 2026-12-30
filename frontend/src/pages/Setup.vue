@@ -14,12 +14,12 @@
           >
             <div class="mb-7.5 text-center">
               <p class="mb-2 text-2xl font-semibold leading-6 text-ink-gray-9">
-                Welcome to Drive
+                Welcome to Afintrix
               </p>
               <p
                 class="break-words text-base font-normal leading-[21px] text-ink-gray-7"
               >
-                We're glad you're here.
+                Set up your workspace to continue.
               </p>
             </div>
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>{{ subject or "" }}</title>
+	<style type="text/css">
+		/* Cancels the base email stylesheet rule ".btn" for links inside Afintrix Email Templates.
+		   Each link keeps its own inline style. */
+		a.btn { padding:0; margin:0; border:0; border-radius:0; background-color:transparent; font-size:inherit; font-weight:inherit; line-height:inherit; display:inline; }
+		a[href^="tel:"] { white-space:nowrap; }
+		@media only screen and (max-width:620px) {
+			table[width="600"] { width:100% !important; }
+			td[style*=" 48px "] { padding-left:20px !important; padding-right:20px !important; }
+			td[width="150"], td[width="150"] + td { display:block !important; width:auto !important; }
+			a[href*="maps.google"] { white-space:nowrap; }
+			h1 { font-size:24px !important; line-height:32px !important; }
+		}
+	</style>
+</head>
+{#- The Afintrix email layout, shared by standard.html and auth_email.html. Afintrix Email Templates carry their
+    own logo, heading and signature and are placed as they are; every other email gets the same layout from
+    afintrix_signin/email_design.py. The Email Account footer is printed once, below the email. #}
+<body style="margin:0;padding:0;background-color:#EDF0FC;">
+	<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;background-color:#EDF0FC;">
+		<tr>
+			<td align="center" valign="top" style="padding:0;text-align:left;">
+				{{ afx_email(content, subject, header, account) }}
+				<table role="presentation" width="600" align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;margin:0 auto;">
+					<tr>
+						<td valign="top" data-email-footer="true" style="padding:0 48px 32px 48px;text-align:left;font-family:Poppins,Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#555A6E;">
+							{%- if afx_needs_legal(footer) %}
+							Official Afintrix email addresses end in @afintrix.com. Afintrix never requests funds by wire transfer, gift card, or cryptocurrency outside its designated payment channels.<br><br>For informational purposes only. Consult Afintrix for advice specific to your entity and circumstances.<br><br>This email was sent by Afintrix Advisory Analytics.<br><br>&copy; Afintrix Advisory Analytics LLC. All rights reserved.
+							{%- endif %}
+							{{ footer or "" }}
+						</td>
+					</tr>
+					{%- if print_html %}
+					<tr>
+						<td valign="top" style="padding:0 48px 32px 48px;text-align:left;">
+							<div>{{ print_html }}</div>
+						</td>
+					</tr>
+					{%- endif %}
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

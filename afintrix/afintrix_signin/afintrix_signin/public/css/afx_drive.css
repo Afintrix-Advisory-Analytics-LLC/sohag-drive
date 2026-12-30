@@ -1,0 +1,641 @@
+@import url("/assets/afintrix_signin/css/afx_base.css");
+
+:root:root {
+	--surface-white: var(--ax-surface);
+	--surface-base: var(--ax-surface);
+	--surface-cards: var(--ax-surface);
+	--surface-modal: var(--ax-surface);
+	--surface-menu-bar: var(--ax-surface);
+	--surface-selected: var(--ax-active-tint);
+	--surface-gray-1: var(--ax-surface-2);
+	--surface-gray-2: var(--ax-line-soft);
+	--surface-gray-3: var(--ax-line);
+	--surface-gray-4: var(--ax-line-strong);
+	--surface-gray-5: var(--ax-faint);
+	--surface-gray-6: var(--ax-muted);
+	--surface-gray-7: var(--ax-text);
+	--ink-white: var(--ax-surface);
+	--ink-gray-1: var(--ax-line);
+	--ink-gray-2: var(--ax-line-strong);
+	--ink-gray-3: var(--ax-faint);
+	--ink-gray-4: var(--ax-faint);
+	--ink-gray-5: var(--ax-muted);
+	--ink-gray-6: var(--ax-muted);
+	--ink-gray-7: var(--ax-text);
+	--ink-gray-8: var(--ax-text);
+	--ink-gray-9: var(--ax-ink);
+	--outline-white: var(--ax-surface);
+	--outline-gray-1: var(--ax-line);
+	--outline-gray-2: var(--ax-line);
+	--outline-gray-3: var(--ax-line-strong);
+	--outline-gray-4: var(--ax-faint);
+	--outline-gray-5: var(--ax-muted);
+	--outline-gray-modals: var(--ax-line);
+	--surface-blue-1: var(--ax-info-tint);
+	--surface-blue-2: var(--ax-active-tint);
+	--surface-blue-3: color-mix(in srgb, var(--ax-blue) 20%, var(--ax-surface));
+	--surface-blue-4: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--surface-blue-5: var(--ax-fill);
+	--surface-blue-6: var(--ax-fill);
+	--surface-blue-7: var(--ax-fill);
+	--surface-blue-8: var(--ax-fill);
+	--ink-blue-1: var(--ax-surface);
+	--ink-blue-2: var(--ax-blue);
+	--ink-green-1: var(--ax-surface);
+	--ink-red-1: var(--ax-surface);
+	--ink-amber-1: var(--ax-surface);
+	--ink-blue-3: var(--ax-blue);
+	--ink-blue-4: var(--ax-blue);
+	--ink-blue-5: var(--ax-blue);
+	--ink-blue-6: var(--ax-blue);
+	--ink-blue-7: var(--ax-blue);
+	--ink-blue-8: var(--ax-blue);
+	--ink-blue-link: var(--ax-blue);
+	--outline-blue-1: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--outline-blue-4: var(--ax-blue);
+	--surface-green-1: var(--ax-ok-tint);
+	--surface-green-2: var(--ax-ok-tint);
+	--surface-green-3: color-mix(in srgb, var(--ax-ok) 20%, var(--ax-surface));
+	--surface-green-4: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--surface-green-5: var(--ax-ok);
+	--surface-green-6: var(--ax-ok);
+	--surface-green-7: var(--ax-ok);
+	--surface-green-8: var(--ax-ok);
+	--surface-green-9: var(--ax-ok);
+	--ink-green-2: var(--ax-ok);
+	--ink-green-3: var(--ax-ok);
+	--ink-green-4: var(--ax-ok);
+	--ink-green-5: var(--ax-ok);
+	--ink-green-6: var(--ax-ok);
+	--ink-green-7: var(--ax-ok);
+	--ink-green-8: var(--ax-ok);
+	--ink-green-9: var(--ax-ok);
+	--outline-green-1: color-mix(in srgb, var(--ax-ok) 20%, var(--ax-surface));
+	--outline-green-2: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--outline-green-3: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--outline-green-4: color-mix(in srgb, var(--ax-ok) 60%, var(--ax-surface));
+	--outline-green-5: var(--ax-ok);
+	--surface-red-1: var(--ax-bad-tint);
+	--surface-red-2: var(--ax-bad-tint);
+	--surface-red-3: color-mix(in srgb, var(--ax-bad) 20%, var(--ax-surface));
+	--surface-red-4: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--surface-red-5: var(--ax-bad);
+	--surface-red-6: var(--ax-bad);
+	--surface-red-7: var(--ax-bad);
+	--surface-red-8: var(--ax-bad);
+	--surface-red-9: var(--ax-bad);
+	--ink-red-2: var(--ax-bad);
+	--ink-red-3: var(--ax-bad);
+	--ink-red-4: var(--ax-bad);
+	--ink-red-5: var(--ax-bad);
+	--ink-red-6: var(--ax-bad);
+	--ink-red-7: var(--ax-bad);
+	--ink-red-8: var(--ax-bad);
+	--ink-red-9: var(--ax-bad);
+	--outline-red-1: color-mix(in srgb, var(--ax-bad) 20%, var(--ax-surface));
+	--outline-red-2: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--outline-red-3: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--outline-red-4: color-mix(in srgb, var(--ax-bad) 60%, var(--ax-surface));
+	--outline-red-5: var(--ax-bad);
+	--surface-amber-1: var(--ax-warn-tint);
+	--surface-amber-2: var(--ax-warn-tint);
+	--surface-amber-3: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--surface-amber-4: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--surface-amber-5: var(--ax-warn);
+	--surface-amber-6: var(--ax-warn);
+	--surface-amber-7: var(--ax-warn);
+	--surface-amber-8: var(--ax-warn);
+	--surface-amber-9: var(--ax-warn);
+	--ink-amber-2: var(--ax-warn);
+	--ink-amber-3: var(--ax-warn);
+	--ink-amber-4: var(--ax-warn);
+	--ink-amber-5: var(--ax-warn);
+	--ink-amber-6: var(--ax-warn);
+	--ink-amber-7: var(--ax-warn);
+	--ink-amber-8: var(--ax-warn);
+	--ink-amber-9: var(--ax-warn);
+	--outline-amber-1: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--outline-amber-2: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--outline-amber-3: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--outline-amber-4: color-mix(in srgb, var(--ax-warn) 60%, var(--ax-surface));
+	--outline-amber-5: var(--ax-warn);
+	--surface-orange-1: var(--ax-warn-tint);
+	--surface-orange-2: var(--ax-warn-tint);
+	--surface-orange-3: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--surface-orange-4: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--surface-orange-5: var(--ax-warn);
+	--surface-orange-6: var(--ax-warn);
+	--surface-orange-7: var(--ax-warn);
+	--surface-orange-8: var(--ax-warn);
+	--surface-orange-9: var(--ax-warn);
+	--ink-orange-2: var(--ax-warn);
+	--ink-orange-3: var(--ax-warn);
+	--ink-orange-4: var(--ax-warn);
+	--ink-orange-5: var(--ax-warn);
+	--ink-orange-6: var(--ax-warn);
+	--ink-orange-7: var(--ax-warn);
+	--ink-orange-8: var(--ax-warn);
+	--ink-orange-9: var(--ax-warn);
+	--outline-orange-1: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--outline-orange-2: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--outline-orange-3: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--outline-orange-4: color-mix(in srgb, var(--ax-warn) 60%, var(--ax-surface));
+	--outline-orange-5: var(--ax-warn);
+	--surface-violet-1: color-mix(in srgb, var(--ax-viz-4) 30%, var(--ax-surface));
+	--ink-violet-1: var(--ax-surface);
+	--outline-violet-1: color-mix(in srgb, var(--ax-viz-4) 20%, var(--ax-surface));
+	--surface-violet-2: color-mix(in srgb, var(--ax-viz-4) 30%, var(--ax-surface));
+	--ink-violet-2: var(--ax-heading);
+	--outline-violet-2: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--surface-violet-3: color-mix(in srgb, var(--ax-viz-4) 20%, var(--ax-surface));
+	--ink-violet-3: var(--ax-heading);
+	--outline-violet-3: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--surface-violet-4: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--ink-violet-4: var(--ax-heading);
+	--outline-violet-4: color-mix(in srgb, var(--ax-viz-4) 60%, var(--ax-surface));
+	--surface-violet-5: var(--ax-heading);
+	--ink-violet-5: var(--ax-heading);
+	--outline-violet-5: var(--ax-heading);
+	--surface-violet-6: var(--ax-heading);
+	--ink-violet-6: var(--ax-heading);
+	--outline-violet-6: var(--ax-heading);
+	--surface-violet-7: var(--ax-heading);
+	--ink-violet-7: var(--ax-heading);
+	--outline-violet-7: var(--ax-heading);
+	--surface-violet-8: var(--ax-heading);
+	--ink-violet-8: var(--ax-heading);
+	--outline-violet-8: var(--ax-heading);
+	--surface-violet-9: var(--ax-heading);
+	--ink-violet-9: var(--ax-heading);
+	--outline-violet-9: var(--ax-heading);
+	--surface-violet-10: var(--ax-heading);
+	--ink-violet-10: var(--ax-heading);
+	--outline-violet-10: var(--ax-heading);
+	--surface-purple-1: color-mix(in srgb, var(--ax-viz-4) 30%, var(--ax-surface));
+	--ink-purple-1: var(--ax-surface);
+	--outline-purple-1: color-mix(in srgb, var(--ax-viz-4) 20%, var(--ax-surface));
+	--surface-purple-2: color-mix(in srgb, var(--ax-viz-4) 30%, var(--ax-surface));
+	--ink-purple-2: var(--ax-heading);
+	--outline-purple-2: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--surface-purple-3: color-mix(in srgb, var(--ax-viz-4) 20%, var(--ax-surface));
+	--ink-purple-3: var(--ax-heading);
+	--outline-purple-3: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--surface-purple-4: color-mix(in srgb, var(--ax-viz-4) 40%, var(--ax-surface));
+	--ink-purple-4: var(--ax-heading);
+	--outline-purple-4: color-mix(in srgb, var(--ax-viz-4) 60%, var(--ax-surface));
+	--surface-purple-5: var(--ax-heading);
+	--ink-purple-5: var(--ax-heading);
+	--outline-purple-5: var(--ax-heading);
+	--surface-purple-6: var(--ax-heading);
+	--ink-purple-6: var(--ax-heading);
+	--outline-purple-6: var(--ax-heading);
+	--surface-purple-7: var(--ax-heading);
+	--ink-purple-7: var(--ax-heading);
+	--outline-purple-7: var(--ax-heading);
+	--surface-purple-8: var(--ax-heading);
+	--ink-purple-8: var(--ax-heading);
+	--outline-purple-8: var(--ax-heading);
+	--surface-purple-9: var(--ax-heading);
+	--ink-purple-9: var(--ax-heading);
+	--outline-purple-9: var(--ax-heading);
+	--surface-purple-10: var(--ax-heading);
+	--ink-purple-10: var(--ax-heading);
+	--outline-purple-10: var(--ax-heading);
+	--surface-cyan-1: var(--ax-info-tint);
+	--ink-cyan-1: var(--ax-surface);
+	--outline-cyan-1: color-mix(in srgb, var(--ax-blue) 20%, var(--ax-surface));
+	--surface-cyan-2: var(--ax-info-tint);
+	--ink-cyan-2: var(--ax-blue);
+	--outline-cyan-2: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--surface-cyan-3: color-mix(in srgb, var(--ax-blue) 20%, var(--ax-surface));
+	--ink-cyan-3: var(--ax-blue);
+	--outline-cyan-3: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--surface-cyan-4: color-mix(in srgb, var(--ax-blue) 40%, var(--ax-surface));
+	--ink-cyan-4: var(--ax-blue);
+	--outline-cyan-4: color-mix(in srgb, var(--ax-blue) 60%, var(--ax-surface));
+	--surface-cyan-5: var(--ax-blue);
+	--ink-cyan-5: var(--ax-blue);
+	--outline-cyan-5: var(--ax-blue);
+	--surface-cyan-6: var(--ax-blue);
+	--ink-cyan-6: var(--ax-blue);
+	--outline-cyan-6: var(--ax-blue);
+	--surface-cyan-7: var(--ax-blue);
+	--ink-cyan-7: var(--ax-blue);
+	--outline-cyan-7: var(--ax-blue);
+	--surface-cyan-8: var(--ax-blue);
+	--ink-cyan-8: var(--ax-blue);
+	--outline-cyan-8: var(--ax-blue);
+	--surface-cyan-9: var(--ax-blue);
+	--ink-cyan-9: var(--ax-blue);
+	--outline-cyan-9: var(--ax-blue);
+	--surface-cyan-10: var(--ax-blue);
+	--ink-cyan-10: var(--ax-blue);
+	--outline-cyan-10: var(--ax-blue);
+	--surface-teal-1: var(--ax-ok-tint);
+	--ink-teal-1: var(--ax-surface);
+	--outline-teal-1: color-mix(in srgb, var(--ax-ok) 20%, var(--ax-surface));
+	--surface-teal-2: var(--ax-ok-tint);
+	--ink-teal-2: var(--ax-ok);
+	--outline-teal-2: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--surface-teal-3: color-mix(in srgb, var(--ax-ok) 20%, var(--ax-surface));
+	--ink-teal-3: var(--ax-ok);
+	--outline-teal-3: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--surface-teal-4: color-mix(in srgb, var(--ax-ok) 40%, var(--ax-surface));
+	--ink-teal-4: var(--ax-ok);
+	--outline-teal-4: color-mix(in srgb, var(--ax-ok) 60%, var(--ax-surface));
+	--surface-teal-5: var(--ax-ok);
+	--ink-teal-5: var(--ax-ok);
+	--outline-teal-5: var(--ax-ok);
+	--surface-teal-6: var(--ax-ok);
+	--ink-teal-6: var(--ax-ok);
+	--outline-teal-6: var(--ax-ok);
+	--surface-teal-7: var(--ax-ok);
+	--ink-teal-7: var(--ax-ok);
+	--outline-teal-7: var(--ax-ok);
+	--surface-teal-8: var(--ax-ok);
+	--ink-teal-8: var(--ax-ok);
+	--outline-teal-8: var(--ax-ok);
+	--surface-teal-9: var(--ax-ok);
+	--ink-teal-9: var(--ax-ok);
+	--outline-teal-9: var(--ax-ok);
+	--surface-teal-10: var(--ax-ok);
+	--ink-teal-10: var(--ax-ok);
+	--outline-teal-10: var(--ax-ok);
+	--surface-pink-1: var(--ax-bad-tint);
+	--ink-pink-1: var(--ax-surface);
+	--outline-pink-1: color-mix(in srgb, var(--ax-bad) 20%, var(--ax-surface));
+	--surface-pink-2: var(--ax-bad-tint);
+	--ink-pink-2: var(--ax-bad);
+	--outline-pink-2: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--surface-pink-3: color-mix(in srgb, var(--ax-bad) 20%, var(--ax-surface));
+	--ink-pink-3: var(--ax-bad);
+	--outline-pink-3: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--surface-pink-4: color-mix(in srgb, var(--ax-bad) 40%, var(--ax-surface));
+	--ink-pink-4: var(--ax-bad);
+	--outline-pink-4: color-mix(in srgb, var(--ax-bad) 60%, var(--ax-surface));
+	--surface-pink-5: var(--ax-bad);
+	--ink-pink-5: var(--ax-bad);
+	--outline-pink-5: var(--ax-bad);
+	--surface-pink-6: var(--ax-bad);
+	--ink-pink-6: var(--ax-bad);
+	--outline-pink-6: var(--ax-bad);
+	--surface-pink-7: var(--ax-bad);
+	--ink-pink-7: var(--ax-bad);
+	--outline-pink-7: var(--ax-bad);
+	--surface-pink-8: var(--ax-bad);
+	--ink-pink-8: var(--ax-bad);
+	--outline-pink-8: var(--ax-bad);
+	--surface-pink-9: var(--ax-bad);
+	--ink-pink-9: var(--ax-bad);
+	--outline-pink-9: var(--ax-bad);
+	--surface-pink-10: var(--ax-bad);
+	--ink-pink-10: var(--ax-bad);
+	--outline-pink-10: var(--ax-bad);
+	--surface-yellow-1: var(--ax-warn-tint);
+	--ink-yellow-1: var(--ax-surface);
+	--outline-yellow-1: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--surface-yellow-2: var(--ax-warn-tint);
+	--ink-yellow-2: var(--ax-warn);
+	--outline-yellow-2: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--surface-yellow-3: color-mix(in srgb, var(--ax-warn) 20%, var(--ax-surface));
+	--ink-yellow-3: var(--ax-warn);
+	--outline-yellow-3: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--surface-yellow-4: color-mix(in srgb, var(--ax-warn) 40%, var(--ax-surface));
+	--ink-yellow-4: var(--ax-warn);
+	--outline-yellow-4: color-mix(in srgb, var(--ax-warn) 60%, var(--ax-surface));
+	--surface-yellow-5: var(--ax-warn);
+	--ink-yellow-5: var(--ax-warn);
+	--outline-yellow-5: var(--ax-warn);
+	--surface-yellow-6: var(--ax-warn);
+	--ink-yellow-6: var(--ax-warn);
+	--outline-yellow-6: var(--ax-warn);
+	--surface-yellow-7: var(--ax-warn);
+	--ink-yellow-7: var(--ax-warn);
+	--outline-yellow-7: var(--ax-warn);
+	--surface-yellow-8: var(--ax-warn);
+	--ink-yellow-8: var(--ax-warn);
+	--outline-yellow-8: var(--ax-warn);
+	--surface-yellow-9: var(--ax-warn);
+	--ink-yellow-9: var(--ax-warn);
+	--outline-yellow-9: var(--ax-warn);
+	--surface-yellow-10: var(--ax-warn);
+	--ink-yellow-10: var(--ax-warn);
+	--outline-yellow-10: var(--ax-warn);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+#app {
+	font-family: var(--ax-font-body) !important;
+	font-variation-settings: normal !important;
+}
+
+body,
+#app {
+	color: var(--ax-text);
+}
+
+#app button > .flex.gap-2,
+#app button > span > .flex.gap-2 {
+	align-items: center;
+}
+
+.text-xs,
+.text-sm,
+.text-base,
+.text-p-sm,
+.text-p-base {
+	font-weight: 400;
+}
+
+.font-medium {
+	font-weight: 500;
+}
+
+.ProseMirror,
+.ProseMirror :is(p, li, td) {
+	font-weight: 400;
+}
+
+/* Poppins is taller than the font this list was drawn for: the tails of g and y were cut off */
+:is(#app, [role="dialog"]) :is(.truncate, .line-clamp-1) {
+	line-height: 1.5;
+}
+
+/* Sidebar */
+#sidebar {
+	background: var(--ax-surface);
+	border-color: var(--ax-line);
+}
+
+#sidebar > button:first-child {
+	border-radius: var(--ax-r-field);
+}
+
+#sidebar > button:first-child .w-8.h-8 {
+	border-radius: 0;
+	background: url("/assets/afintrix_signin/images/afintrix-symbol.png") center / contain no-repeat;
+}
+
+#sidebar > button:first-child .w-8.h-8 > * {
+	visibility: hidden;
+}
+
+#sidebar nav button {
+	height: 34px;
+	border-radius: var(--ax-r-field);
+	color: var(--ax-muted);
+	font-weight: 400;
+	transition: background-color 0.15s var(--ax-ease), color 0.15s var(--ax-ease);
+}
+
+#sidebar nav button :is(span, div, svg) {
+	color: inherit;
+}
+
+#sidebar nav button:hover {
+	background: var(--ax-line-soft);
+	color: var(--ax-heading);
+}
+
+#sidebar nav button[class*="bg-surface-selected"] {
+	background: var(--ax-active-tint) !important;
+	box-shadow: none;
+	color: var(--ax-heading);
+	font-weight: 500;
+}
+
+#sidebar h3 {
+	font-family: var(--ax-font-body);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ax-muted);
+}
+
+/* Headings */
+#app nav.border-b {
+	height: 56px;
+	align-items: center;
+}
+
+#app nav.border-b .text-lg,
+:is(#app, [role="dialog"]) :is(h1, h2),
+[role="dialog"] h3,
+[role="dialog"] .afx-title {
+	font-family: var(--ax-font-head);
+	font-weight: 600;
+	color: var(--ax-heading);
+}
+
+/* Buttons */
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0 {
+	border-radius: var(--ax-r-btn);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0:is(.h-7, .h-8).px-2:not(.bg-transparent) {
+	height: 40px !important;
+	padding: 12px 18px;
+	font-size: 13px;
+	line-height: 16px;
+	font-weight: 600;
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0:is(.h-7, .h-8).bg-surface-gray-2 {
+	background: var(--ax-surface);
+	border: 1px solid var(--ax-line);
+	color: var(--ax-heading);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0:is(.h-7, .h-8).bg-surface-gray-2:hover:not(:disabled) {
+	border-color: var(--ax-blue);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0.h-7.w-7.bg-surface-gray-2 {
+	width: 40px;
+	height: 40px !important;
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0.h-7.bg-surface-gray-2[class*="bg-surface-white"] {
+	background: var(--ax-active-tint) !important;
+	color: var(--ax-heading);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0.rounded-r-none {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+	border-inline-end: 0;
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0.rounded-l-none {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.bg-surface-gray-7 {
+	background: var(--ax-fill);
+	color: var(--ax-on-fill);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.bg-surface-gray-7:hover {
+	background: var(--ax-ink);
+}
+
+[data-theme="dark"] :is(#app, [role="dialog"]) button.inline-flex.bg-surface-gray-7:hover {
+	background: var(--ax-navy);
+}
+
+:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0:is(.h-7, .h-8).bg-surface-gray-2:disabled {
+	background: var(--ax-surface-2);
+	color: var(--ax-faint);
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+button:focus-visible {
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--ax-focus-ring);
+}
+
+#app button.inline-flex.justify-center.shrink-0.h-7[class~="!bg-inherit"] {
+	border-color: transparent;
+	height: 32px !important;
+	padding: 8px;
+}
+
+/* Fields */
+:is(#app, [role="dialog"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], .border-0, .border-none), textarea:not(.border-0, .border-none), select) {
+	background-color: var(--ax-field);
+	border: 1px solid var(--ax-field-line);
+	border-radius: var(--ax-r-field);
+	color: var(--ax-ink);
+	box-shadow: none;
+	transition: border-color 0.25s var(--ax-ease), background-color 0.25s var(--ax-ease);
+}
+
+:is(#app, [role="dialog"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], .border-0, .border-none), textarea:not(.border-0, .border-none), select):hover {
+	border-color: var(--ax-field-hover);
+}
+
+:is(#app, [role="dialog"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], .border-0, .border-none), textarea:not(.border-0, .border-none), select):focus {
+	background-color: var(--ax-surface);
+	border-color: var(--ax-blue);
+	box-shadow: 0 0 0 3px var(--ax-focus-ring);
+	outline: 0;
+}
+
+input:is([type="checkbox"], [type="radio"]):checked,
+[role="switch"][data-state="checked"] {
+	background-color: var(--ax-fill);
+	border-color: var(--ax-fill);
+}
+
+/* Dialogs, menus, cards */
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--ax-shadow-pop);
+}
+
+:is([role="menu"], [role="listbox"]) [data-highlighted],
+:is([role="menu"], [role="listbox"]) [data-highlighted] > button {
+	background: var(--ax-active-tint);
+	color: var(--ax-heading);
+}
+
+#app :is(.rounded, .rounded-md, .rounded-lg).border.bg-surface-cards {
+	border-color: var(--ax-line);
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--ax-shadow);
+}
+
+#app [role="tab"][data-state="active"] {
+	color: var(--ax-heading);
+	font-weight: 500;
+}
+
+/* Toolbar rows hold 40px buttons */
+#app .flex.p-5.pb-0.h-12 {
+	height: 60px;
+	align-items: center;
+}
+
+#app .flex.rounded-md.bg-surface-gray-2.h-7 {
+	height: 40px;
+	background: transparent;
+}
+
+#app .bg-surface-gray-2:has(> input, > div > input) {
+	background: var(--ax-field);
+	border: 1px solid var(--ax-field-line);
+	border-radius: var(--ax-r-field);
+}
+
+#renderContainer pre {
+	font-family: var(--ax-font-body);
+}
+
+@media (max-width: 639px) {
+	:is(#app, [role="dialog"]) button.inline-flex.justify-center.shrink-0:is(.h-7, .h-8).px-2:not(.bg-transparent) {
+		padding: 12px 10px;
+	}
+
+	#app .border-b.h-12 > div {
+		display: flex;
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+
+	#app .flex.p-5.pb-0.h-12 {
+		flex-wrap: wrap;
+		gap: 8px;
+		height: auto;
+		padding: 12px 16px 0;
+	}
+
+	#app .flex.p-5.pb-0.h-12 > :first-child:not(:last-child) {
+		flex: 1 1 auto;
+	}
+
+	#app .flex.p-5.pb-0.h-12 > .w-\[30\%\] {
+		flex: 1 1 140px;
+	}
+
+	#app .m-auto > p.text-sm {
+		padding: 0 24px;
+		text-align: center;
+	}
+}
+
+/* The copyright line under every page. The page itself takes the room that is left. */
+.afx-page {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.afx-page > #drop-area {
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.afx-foot {
+	flex-shrink: 0;
+	padding: 8px 16px;
+	border-top: 1px solid var(--ax-line);
+	background: var(--ax-surface);
+	font-size: 12px;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--ax-muted);
+}

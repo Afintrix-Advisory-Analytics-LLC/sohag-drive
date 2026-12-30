@@ -3,7 +3,7 @@
     :get-entities="getTeam"
     :icon="LucideBuilding2"
     :empty="{
-      title: 'This team is empty',
+      title: 'This Team Is Empty',
       description: 'Add files by dropping them here.',
     }"
     :verify="{

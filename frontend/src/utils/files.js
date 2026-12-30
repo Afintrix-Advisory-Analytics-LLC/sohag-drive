@@ -3,6 +3,7 @@ import store from "@/store"
 import { formatSize } from "@/utils/format"
 import { nextTick } from "vue"
 import { useTimeAgo } from "@vueuse/core"
+import { siteTime } from "@/utils/format"
 import {
   getRecents,
   mutate,
@@ -28,7 +29,7 @@ export const openEntity = (entity, new_tab = false) => {
 
     mutate([entity], (e) => {
       e.accessed = Date()
-      entity.relativeAccessed = useTimeAgo(entity.accessed)
+      entity.relativeAccessed = useTimeAgo(siteTime(entity.accessed))
     })
   }
 
@@ -185,8 +186,8 @@ export const groupByFolder = (entities) => {
 export const prettyData = (entities) => {
   return entities.map((entity) => {
     entity.file_size_pretty = formatSize(entity.file_size)
-    entity.relativeModified = useTimeAgo(entity.modified)
-    if (entity.accessed) entity.relativeAccessed = useTimeAgo(entity.accessed)
+    entity.relativeModified = useTimeAgo(siteTime(entity.modified))
+    if (entity.accessed) entity.relativeAccessed = useTimeAgo(siteTime(entity.accessed))
     return entity
   })
 }
@@ -396,13 +397,18 @@ export function printDoc(html, settings = {}) {
             <!DOCTYPE html>
             <html>
               <head>
+              <base href="${window.location.origin}/">
+              <link rel="stylesheet" href="/assets/afintrix_signin/css/afx_drive.css">
               <style>${globalStyle}</style>
               <style>${editorStyle}</style>
               <style>
+                body { background: #FFFFFF; }
+                .ProseMirror, .ProseMirror :is(p, li, td) { color: #393A56; font-weight: 400; line-height: inherit; }
+                .ProseMirror :is(h1, h2, h3, h4) { font-family: "Montserrat", sans-serif; color: #121CA4; }
                 .ProseMirror {
-                  font-family: ${fontFamily} !important;
-                  font-size: ${fontSize}px;
-                  line-height: ${lineHeight}px;
+                  font-family: ${fontFamily || '"Poppins", sans-serif'} !important;
+                  font-size: ${fontSize || 15}px;
+                  line-height: ${lineHeight || 1.6};
                 }
               </style>
               </head>
@@ -535,8 +541,7 @@ export function dynamicList(k) {
 }
 
 export const setTitle = (title) =>
-  (document.title =
-    (router.currentRoute.value.name === "Folder" ? "Folder - " : "") + title)
+  (document.title = title + " - Afintrix")
 
 async function uploadImage(file, params) {
   const uploader = useFileUpload()
@@ -653,7 +658,7 @@ export const FONT_FAMILIES = [
       }),
   },
   {
-    label: "Inter",
+    label: "Poppins",
     value: "inter",
     action: (editor) =>
       editor.chain().focus().setFontFamily("var(--font-inter)").run(),
@@ -704,14 +709,7 @@ export const FONT_FAMILIES = [
   },
 ]
 
-export function getRandomColor() {
-  const letters = "0123456789ABCDEF"
-  let color = "#"
-  for (let i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 10)]
-  }
-  return color
-}
+export { getRandomColor } from "./random-color"
 export const newExternal = async (type) => {
   const route = router.currentRoute.value
   const data = await (type === "Document"

@@ -104,7 +104,7 @@ defineProps({
   width: 96%;
   margin: auto;
   height: 1px;
-  background-color: rgb(148, 148, 148);
+  background-color: var(--ax-faint);
 }
 .strike-div img {
   filter: grayscale(100%);

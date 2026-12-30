@@ -50,14 +50,14 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"])
 
 const getLabel = (key) =>
-  document.querySelector(`[accesskey='${key}']`)?.accessKeyLabel
+  document.querySelector(`[accesskey='${key}']`)?.accessKeyLabel?.split(/\s*\+\s*/)
 
 const metaKey = computed(() => {
   const platform = navigator.platform.toLowerCase()
   if (platform.includes("mac")) {
     return "⌘" // Command key
   } else if (platform.includes("win")) {
-    return "⊞" // Windows key
+    return "Win"
   }
   return "Meta"
 })
@@ -76,9 +76,9 @@ const shortcutGroups = [
       [getLabel("h"), "Home"],
       [getLabel("t"), "Team"],
       [getLabel("r"), "Recents"],
-      [getLabel("f"), "Favourites"],
+      [getLabel("f"), "Favorites"],
       [getLabel("s"), "Shared"],
-      [getLabel("d"), "Shared"],
+      [getLabel("d"), "Documents"],
     ],
   },
   {

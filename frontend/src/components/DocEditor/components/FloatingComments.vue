@@ -105,7 +105,7 @@
               ? [
                   comment,
                   ...comment.replies.toSorted((a, b) =>
-                    new Date(a.creation) > new Date(b.creation) ? 1 : -1
+                    siteTime(a.creation) > siteTime(b.creation) ? 1 : -1
                   ),
                 ]
               : [comment]"
@@ -300,7 +300,7 @@ import {
   defineAsyncComponent,
 } from "vue"
 import { Avatar, Button, createResource, Dropdown } from "frappe-ui"
-import { formatDate } from "@/utils/format"
+import { formatDate, siteClock, siteTime } from "@/utils/format"
 import { dynamicList } from "@/utils/files"
 import { v4 } from "uuid"
 import { useDebounceFn, useEventListener } from "@vueuse/core"
@@ -465,13 +465,13 @@ const isEmpty = (editorContent) => {
 }
 
 const formatDateOrTime = (datetimeStr) => {
-  const now = new Date()
-  const datetime = new Date(datetimeStr)
+  const now = siteClock()
+  const datetime = siteClock(datetimeStr)
   const isToday =
     datetime.getDate() === now.getDate() &&
     datetime.getMonth() === now.getMonth() &&
     datetime.getFullYear() === now.getFullYear()
-  const [dateStr, timeStr] = formatDate(datetime).split(", ")
+  const [dateStr, timeStr] = formatDate(datetimeStr).split(" ")
   return isToday ? timeStr : dateStr
 }
 

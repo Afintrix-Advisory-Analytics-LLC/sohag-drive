@@ -9,12 +9,20 @@
         id="dropzone"
         class="flex flex-col flex-1 overflow-hidden bg-surface-white relative"
       >
-        <router-view
-          :key="$route.fullPath"
-          v-slot="{ Component }"
+        <div class="afx-page">
+          <router-view
+            :key="$route.fullPath"
+            v-slot="{ Component }"
+          >
+            <component :is="Component" />
+          </router-view>
+        </div>
+        <footer
+          v-if="!inIframe"
+          class="afx-foot"
         >
-          <component :is="Component" />
-        </router-view>
+          Copyright © 2026 Afintrix Advisory Analytics · Powered by Afintrix
+        </footer>
       </div>
       <BottomBar
         v-if="!inIframe && isLoggedIn"

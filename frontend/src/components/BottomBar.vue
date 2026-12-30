@@ -78,7 +78,7 @@ export default {
           },
         },
         {
-          label: "Favourites",
+          label: "Favorites",
           route: "/favourites",
           icon: LucideStar,
           highlight: () => {

@@ -2,11 +2,11 @@
   <div
     class="flex flex-col items-center h-screen p-6 text-center mt-[10%] w-full"
   >
-    <div class="rounded-full flex items-center justify-center">
+    <div class="rounded-full flex items-center justify-center text-ink-gray-5">
       <LucideFileUser v-if="error.exc_type === 'PermissionError'" />
       <LucideFileQuestionMark v-else />
     </div>
-    <h1 class="text-3xl font-bold text-ink-gray-8 mt-4">Uh oh!</h1>
+    <h1 class="text-3xl font-bold text-ink-gray-8 mt-4">Page Not Available</h1>
     <p
       class="text-lg text-ink-gray-5 mt-4"
       v-html="error.messages?.join?.('\n') || error"
@@ -34,9 +34,9 @@
         v-else
         variant="solid"
         size="md"
-        @click="$router.replace('/drive/login')"
+        @click="$router.replace({ name: 'Login' })"
       >
-        <div class="flex gap-2"><LucideUser class="size-4" />Login</div>
+        <div class="flex gap-2"><LucideUser class="size-4" />Sign in</div>
       </Button>
     </div>
   </div>

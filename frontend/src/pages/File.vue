@@ -13,7 +13,7 @@
         v-else
         id="renderContainer"
         :draggable="false"
-        class="w-full px-10 py-5 flex-grow w-full flex justify-center align-center items-center relative"
+        class="w-full min-h-0 px-10 py-5 flex-grow w-full flex justify-center align-center items-center relative"
       >
         <Button
           class="text-ink-gray-8 absolute top-4 left-4"
@@ -23,7 +23,7 @@
         />
         <LoadingIndicator
           v-if="file.loading"
-          class="w-10 h-full text-neutral-100"
+          class="w-10 h-full text-ink-gray-8"
         />
         <FileRender
           v-else-if="file.data"
@@ -31,7 +31,7 @@
         />
       </div>
       <div
-        class="hidden sm:flex absolute bottom-4 left-1/2 transform -translate-x-1/2 w-fit items-center justify-center p-1 gap-1 rounded shadow-xl l bg-surface-white"
+        class="hidden sm:flex mx-auto mb-3 shrink-0 w-fit items-center justify-center p-1 gap-1 rounded shadow-xl l bg-surface-white"
       >
         <Button
           :disabled="!prevEntity?.name"
@@ -118,7 +118,7 @@ onKeyStroke("ArrowRight", (e) => {
 })
 
 const onSuccess = async (entity) => {
-  document.title = entity.title
+  document.title = entity.title + " - Afintrix"
   setBreadCrumbs(entity)
   updateURLSlug(entity.title)
 }
@@ -157,7 +157,7 @@ onMounted(() => {
 }
 
 #renderContainer::backdrop {
-  background-color: rgb(0, 0, 0);
+  background-color: #0E1340;
   min-width: 100vw;
   min-height: 100vh;
   position: fixed;

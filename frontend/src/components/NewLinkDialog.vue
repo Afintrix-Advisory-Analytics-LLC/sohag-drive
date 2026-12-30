@@ -20,7 +20,7 @@
         <FormControl
           v-model="title"
           v-focus
-          label="Link name"
+          label="Link Name"
           type="text"
           @keydown="createLink.error = null"
         />

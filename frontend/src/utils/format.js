@@ -1,4 +1,20 @@
-import { format } from "date-fns"
+const EASTERN = "America/New_York"
+
+const readAs = (zone) => (at) => at - new Date(at.toLocaleString("en-US", { timeZone: zone }) + " UTC")
+
+// The same moment, with Eastern time in its local fields.
+export function siteClock(value = new Date()) {
+  return new Date(siteTime(value).toLocaleString("en-US", { timeZone: EASTERN }))
+}
+
+// A stored "2026-12-28 18:30:00.000000" is on the clock of the server. Anything else says its own time zone.
+export function siteTime(value) {
+  const stored = typeof value === "string" && value.match(/^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d)?)(?:\.\d+)?$/)
+  if (!stored) return new Date(value)
+  const utc = new Date(`${stored[1]}T${stored[2]}Z`)
+  const offset = readAs(window.time_zone || EASTERN)
+  return new Date(+utc + offset(new Date(+utc + offset(utc))))
+}
 export function formatSize(size, nDigits = 1) {
   if (size === 0) return "0 KB"
   var i = -1
@@ -20,18 +36,10 @@ export function base2BlockSize(bytes) {
 
 export function formatDate(date) {
   if (!date) return ""
-  const dateObj = new Date(date)
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const hourCycle = navigator.language || "en-US"
-
-  const formattedDate = format(dateObj, "MM/dd/yy", { timeZone })
-  let formattedTime
-  if (hourCycle === "en-US") {
-    formattedTime = format(dateObj, "hh:mm a", { timeZone })
-  } else {
-    formattedTime = format(dateObj, "hh:mm a", { timeZone })
-  }
-  return `${formattedDate}, ${formattedTime}`
+  const part = (options) => siteTime(date).toLocaleString("en-US", { timeZone: EASTERN, ...options })
+  const day = part({ month: "2-digit", day: "2-digit", year: "2-digit" })
+  const time = part({ hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase()
+  return `${day} ${time}`
 }
 
 export function getDateDiffInDays(date1, date2) {
@@ -58,16 +66,16 @@ export const formatPercent = (num) => {
 }
 
 export const COLOR_MAP = {
-  Archive: "#C2A88D",
-  Application: "#f472b6",
-  Image: "#34BAE3",
-  Video: "#E86C13",
-  Audio: "#9C45E3",
-  Document: "#0073CA",
-  Spreadsheet: "#30A66D",
-  Presentation: "#F5BA14",
-  Text: "#E2E2E2",
-  PDF: "#E03636",
-  Book: "#E2E2E2",
-  Unknown: "#3f3f46",
+  Archive: "#B78023",
+  Application: "#8FA0EC",
+  Image: "#8FA0EC",
+  Video: "#D5AA55",
+  Audio: "#B78023",
+  Document: "#1E39D6",
+  Spreadsheet: "#15803D",
+  Presentation: "#D5AA55",
+  Text: "#70788F",
+  PDF: "#C0392B",
+  Book: "#70788F",
+  Unknown: "#0E1340",
 }

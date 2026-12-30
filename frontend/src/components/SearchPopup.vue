@@ -94,7 +94,7 @@
             "
           >
             <LucideStar class="mr-2 size-4 text-ink-gray-7" />
-            Favourites
+            Favorites
           </div>
         </div>
         <span class="mt-3 mb-1 px-4.5 text-base text-ink-gray-5">Actions</span>

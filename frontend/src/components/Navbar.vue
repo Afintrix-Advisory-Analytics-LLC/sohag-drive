@@ -62,16 +62,8 @@
           variant="outline"
           @click="$router.push({ name: 'Login' })"
         >
-          Sign In
+          Sign in
         </Button>
-        <Button
-          class="hidden md:block"
-          variant="solid"
-          label="Try out Drive"
-          @click="
-            open('https://frappecloud.com/dashboard/signup?product=drive')
-          "
-        />
       </template>
       <Dropdown
         v-else-if="defaultActions"
@@ -246,7 +238,7 @@ const defaultActions = computed(() => {
           isEnabled: () => !store.state.activeEntity || !store.state.showInfo,
         },
         {
-          label: __("Favourite"),
+          label: __("Favorite"),
           icon: LucideStar,
           onClick: () => {
             rootEntity.value.is_favourite = true
@@ -257,7 +249,7 @@ const defaultActions = computed(() => {
           isEnabled: () => !rootEntity.value.is_favourite,
         },
         {
-          label: __("Unfavourite"),
+          label: __("Remove from Favorites"),
           icon: LucideStar,
           color: "stroke-amber-500 fill-amber-500",
           onClick: () => {

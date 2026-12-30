@@ -7,7 +7,7 @@
       <a
         href="#"
         @click="$store.dispatch('logout')"
-      >Log out</a>
+      >Log Out</a>
     </div>
     <div class="flex flex-col items-center">
       <FrappeDriveLogo class="inline-block h-12 w-12 rounded-md" />

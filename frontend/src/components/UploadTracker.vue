@@ -99,7 +99,7 @@
       v-if="showErrorDialog"
       v-model="showErrorDialog"
       :options="{
-        title: 'Upload failed',
+        title: 'Upload Failed',
         message: selectedUpload.error,
         size: 'sm',
         actions: [

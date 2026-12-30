@@ -1,0 +1,15 @@
+{
+	"name": "Document Management and File Collaboration",
+	"noun": "Document Management and File Collaboration",
+	"description": "Maintain a shared workspace for your organization's business records and working documents.",
+	"features": [
+		"File and folder uploads with structured organization",
+		"Search across personal and shared files",
+		"File and folder sharing with configurable access permissions",
+		"Browser previews and video playback for supported files",
+		"Collaborative document editing and annotations",
+		"Document version history",
+		"Activity logs for changes to file details and permissions",
+		"User storage quotas and shared storage allocation"
+	]
+}

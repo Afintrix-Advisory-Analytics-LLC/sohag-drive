@@ -81,7 +81,7 @@ import { useStore } from "vuex"
 import { Avatar, createResource } from "frappe-ui"
 import { computed, ref, watch } from "vue"
 import ArrowRight from "~icons/lucide/arrow-right"
-import { formatDate } from "@/utils/format"
+import { formatDate, siteClock } from "@/utils/format"
 import ActivityTreeItem from "./ActivityTreeItem.vue"
 import ActivityTreeShare from "./ActivityTreeShare.vue"
 
@@ -103,11 +103,11 @@ watch(
     groupedActivityLog.value = {
       Today: [],
       Yesterday: [],
-      "This week": [],
-      "Last week": [],
-      "This month": [],
-      "This year": [],
-      "Older than a year": [],
+      "This Week": [],
+      "Last Week": [],
+      "This Month": [],
+      "This Year": [],
+      "Older Than a Year": [],
     }
     activityLog.fetch({ entity_name: entity.value.name })
   },
@@ -151,7 +151,7 @@ function generateMessage(activity) {
 }
 
 function groupAndTransform(activities) {
-  const today = new Date()
+  const today = siteClock()
   const yesterday = new Date(today)
   yesterday.setDate(today.getDate() - 1)
   const startOfWeek = new Date(today)
@@ -162,8 +162,8 @@ function groupAndTransform(activities) {
     const activity = activities[index]
     if (index > 0) {
       const prevActivity = activities[index - 1]
-      const currentTime = new Date(activity.creation).getTime()
-      const prevTime = new Date(prevActivity.creation).getTime()
+      const currentTime = siteClock(activity.creation).getTime()
+      const prevTime = prevActivity.at.getTime()
       if (
         prevActivity.action_type === activity.action_type &&
         prevActivity.owner === activity.owner &&
@@ -181,11 +181,12 @@ function groupAndTransform(activities) {
     activity.full_name =
       activity.owner === store.state.user.id ? "You" : activity.full_name
     activity.message = generateMessage(activity)
+    activity.at = siteClock(activity.creation)
     activity.creation = formatDate(activity.creation)
   }
   // calc and group by creation loop
   activities.forEach((activity) => {
-    const creationDate = new Date(activity.creation)
+    const creationDate = activity.at
     const dayDiff = Math.floor((today - creationDate) / (1000 * 60 * 60 * 24))
     const yearDiff = today.getFullYear() - creationDate.getFullYear()
     const monthDiff = today.getMonth() - creationDate.getMonth() + yearDiff * 12
@@ -197,21 +198,21 @@ function groupAndTransform(activities) {
         groupedActivityLog.value.Yesterday.push(activity)
         break
       case creationDate >= startOfWeek:
-        groupedActivityLog.value["This week"].push(activity)
+        groupedActivityLog.value["This Week"].push(activity)
         break
       case dayDiff <= 14 &&
         creationDate >=
           new Date(startOfWeek.getTime() - 7 * 24 * 60 * 60 * 1000):
-        groupedActivityLog.value["Last week"].push(activity)
+        groupedActivityLog.value["Last Week"].push(activity)
         break
       case monthDiff === 0:
-        groupedActivityLog.value["This month"].push(activity)
+        groupedActivityLog.value["This Month"].push(activity)
         break
       case yearDiff === 0:
-        groupedActivityLog.value["This year"].push(activity)
+        groupedActivityLog.value["This Year"].push(activity)
         break
       default:
-        groupedActivityLog.value["Older than a year"].push(activity)
+        groupedActivityLog.value["Older Than a Year"].push(activity)
     }
   })
 }

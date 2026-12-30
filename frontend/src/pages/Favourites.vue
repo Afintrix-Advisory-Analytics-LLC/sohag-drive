@@ -3,8 +3,8 @@
     :get-entities="getFavourites"
     :empty="{
       icon: LucideStar,
-      title: 'No favourites yet',
-      description: 'You can save your favourites here.',
+      title: 'No Favorites Yet',
+      description: 'You can save your favorites here.',
     }"
   />
 </template>

@@ -1,0 +1,141 @@
+.onboarding-widget-box,
+.body-sidebar-container .user-onboarding,
+.body-sidebar-container .onboarding-sidebar {
+	display: none !important;
+}
+
+.widget {
+	background: var(--afx-panel);
+	border: 1px solid var(--afx-line);
+	border-radius: var(--ax-r-field);
+	box-shadow: var(--afx-sh-1);
+	padding: 16px 16px;
+}
+
+.widget:hover {
+	box-shadow: var(--afx-sh-2);
+	border-color: var(--dark-border-color);
+}
+
+.widget .widget-head .widget-title,
+.widget .widget-head .widget-label {
+	font-family: var(--afx-f-head);
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--heading-color);
+}
+
+.widget .widget-head .widget-subtitle,
+.widget .widget-subtitle {
+	font-size: 11.5px;
+	color: var(--afx-ink-3);
+}
+
+.number-widget-box .widget-content .number,
+.number-card .widget-content .number {
+	font-family: var(--afx-f-head);
+	font-size: 26px;
+	font-weight: 700;
+	color: var(--afx-ink-h);
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.number-widget-box .card-stats,
+.number-card .card-stats {
+	font-size: 11.5px;
+	color: var(--afx-ink-3);
+}
+
+.number-widget-box .green-stat,
+.number-card .green-stat {
+	color: var(--green-700);
+	font-weight: 600;
+}
+
+.number-widget-box .red-stat,
+.number-card .red-stat {
+	color: var(--red-600);
+	font-weight: 600;
+}
+
+.shortcut-widget-box {
+	border-radius: var(--ax-r-field);
+}
+
+.shortcut-widget-box .widget-head .widget-label .ellipsis {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--afx-ink-2);
+	border-radius: var(--ax-r-field);
+}
+
+.shortcut-widget-box:hover .widget-head .widget-label .ellipsis {
+	color: var(--afx-navy);
+	border-radius: var(--ax-r-field);
+}
+
+.shortcut-widget-box .indicator-pill {
+	background: var(--afx-brand-050);
+	color: var(--afx-brand-700);
+	border-color: var(--afx-brand-200);
+	border-radius: var(--ax-r-field);
+}
+
+.links-widget-box .link-item,
+.links-widget-box .link-content {
+	font-size: 12.5px;
+	color: var(--afx-ink-2);
+	border-radius: 0;
+}
+
+.links-widget-box .link-item:hover {
+	background: var(--afx-sunk);
+	color: var(--afx-navy);
+	text-decoration: none;
+}
+
+.chart-widget .chart-container,
+.widget.chart .chart-container {
+	background: transparent;
+}
+
+.chart-container .axis text,
+.chart-container .chart-label {
+	fill: var(--afx-ink-4);
+	font-size: 11px;
+}
+
+.chart-container .chart-legend text {
+	fill: var(--afx-ink-3);
+}
+
+.workspace-title,
+.codex-editor .ce-header {
+	font-family: var(--afx-f-head);
+	font-weight: 600;
+	color: var(--heading-color);
+}
+
+.ce-block h4,
+.widget-group-head .widget-group-title {
+	font-family: var(--afx-f-head);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--heading-color);
+}
+
+.onboarding-widget-box {
+	border-radius: var(--ax-r-field);
+	border-color: var(--afx-line);
+}
+
+.onboarding-step .step-index {
+	background: var(--afx-brand-050);
+	color: var(--afx-brand-700);
+}
+
+.onboarding-step.complete .step-index {
+	background: var(--green-100);
+	color: var(--green-700);
+}

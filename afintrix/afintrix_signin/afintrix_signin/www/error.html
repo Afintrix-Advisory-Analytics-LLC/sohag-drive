@@ -1,0 +1,13 @@
+{% extends "templates/afx_page.html" %}
+{% block title %}{{ title | e }}{% endblock %}
+{% block heading %}{{ title | e }}{% endblock %}
+{% block sub %}<p>Error {{ http_status_code }}</p>{% endblock %}
+{% block card %}
+<p class="afx-a-lead">{{ message | e }}</p>
+{% if show_sign_in %}
+<a class="afx-a-btn" href="/login">Sign in</a>
+<a class="afx-a-btn afx-a-btn--alt" href="/">Back to home</a>
+{% else %}
+<a class="afx-a-btn" href="/">Back to home</a>
+{% endif %}
+{% endblock %}

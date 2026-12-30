@@ -49,6 +49,7 @@ import emitter from "@/emitter"
 import store from "@/store"
 import { createResource } from "frappe-ui"
 import { prettyData } from "@/utils/files"
+import { siteTime } from "@/utils/format"
 import LucideDownload from "~icons/lucide/download"
 import { entitiesDownload } from "@/utils/download"
 import { inject } from "vue"
@@ -56,7 +57,7 @@ import { inject } from "vue"
 const transform = (data) => {
   return prettyData(
     data.map((k) => {
-      const modified = new Date(new Date(k.creation).getTime() + 60 * 60 * 1000)
+      const modified = new Date(siteTime(k.creation).getTime() + 60 * 60 * 1000)
       return {
         ...k,
         modified: modified.toISOString(),

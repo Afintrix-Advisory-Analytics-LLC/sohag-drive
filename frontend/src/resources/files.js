@@ -183,11 +183,11 @@ export const toggleFav = createResource({
     }
   },
   onSuccess() {
-    if (!toggleFav.params.entities) toast("All favourites cleared")
+    if (!toggleFav.params.entities) toast("All favorites cleared")
     if (toggleFav.params.entities.length === 1) return
     if (toggleFav.params.entities[0].is_favourite === false)
-      toast(`${toggleFav.params.entities.length} items unfavourited`)
-    else toast(`${toggleFav.params.entities.length} items favourited`)
+      toast(`${toggleFav.params.entities.length} items removed from favorites`)
+    else toast(`${toggleFav.params.entities.length} items added to favorites`)
   },
 })
 

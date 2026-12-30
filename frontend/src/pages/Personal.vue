@@ -3,7 +3,7 @@
     :get-entities="getPersonal"
     :empty="{
       icon: LucideHome,
-      title: 'No files yet',
+      title: 'No Files Yet',
       description: 'Upload to get started!',
     }"
     :verify="{

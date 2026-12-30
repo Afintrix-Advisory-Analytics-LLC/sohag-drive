@@ -129,7 +129,7 @@
   }
 
   .ProseMirror pre {
-    background: #0d0d0d;
+    background: #0E1340;
     color: #fff;
     font-family: ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono",
       "Roboto Mono", "Oxygen Mono", "Ubuntu Mono", "Source Code Pro",
@@ -149,7 +149,7 @@
   /* Syntax Highlighting - Lowlight */
   .ProseMirror pre code .hljs-comment,
   .ProseMirror pre code .hljs-quote {
-    color: #616161 !important;
+    color: #9AA0B8 !important;
   }
 
   .ProseMirror pre code .hljs-variable,
@@ -161,7 +161,7 @@
   .ProseMirror pre code .hljs-link,
   .ProseMirror pre code .hljs-selector-id,
   .ProseMirror pre code .hljs-selector-class {
-    color: #f98181 !important;
+    color: #8FA0EC !important;
   }
 
   .ProseMirror pre code .hljs-number,
@@ -171,23 +171,23 @@
   .ProseMirror pre code .hljs-literal,
   .ProseMirror pre code .hljs-type,
   .ProseMirror pre code .hljs-params {
-    color: #fbbc88 !important;
+    color: #D5AA55 !important;
   }
 
   .ProseMirror pre code .hljs-string,
   .ProseMirror pre code .hljs-symbol,
   .ProseMirror pre code .hljs-bullet {
-    color: #b9f18d !important;
+    color: #C9CEDF !important;
   }
 
   .ProseMirror pre code .hljs-title,
   .ProseMirror pre code .hljs-section {
-    color: #faf594 !important;
+    color: #FDF5E7 !important;
   }
 
   .ProseMirror pre code .hljs-keyword,
   .ProseMirror pre code .hljs-selector-tag {
-    color: #70cff8 !important;
+    color: #8FA0EC !important;
   }
 
   .ProseMirror pre code .hljs-emphasis {

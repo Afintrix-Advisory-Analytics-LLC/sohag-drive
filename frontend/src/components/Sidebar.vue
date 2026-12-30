@@ -4,7 +4,7 @@
     v-model:collapsed="isCollapsed"
     class="hidden sm:flex"
     :header="{
-      title: 'Drive',
+      title: 'Afintrix',
       subtitle: $store.state.user.fullName,
       menuItems: settingsItems,
       logo: FrappeDriveLogo,
@@ -81,8 +81,6 @@ import AppsIcon from "@/components/AppsIcon.vue"
 import { useRouter } from "vue-router"
 import { move } from "@/resources/files"
 
-import LucideBook from "~icons/lucide/book"
-import LucideBadgeHelp from "~icons/lucide/badge-help"
 import LucideMoon from "~icons/lucide/moon"
 
 defineEmits(["toggleMobileSidebar", "showSearchPopUp"])
@@ -120,43 +118,18 @@ const settingsItems = computed(() => [
     group: __("Manage"),
     hideLabel: true,
     items: [
-      {
-        icon: AppsIcon,
-        label: __("Apps"),
-        submenu: apps.data?.map?.((app) => ({
-          label: app.title,
-          icon: app.logo,
-          component: h(
-            "a",
+      ...(store.state.user.id === "Administrator"
+        ? [
             {
-              class:
-                "flex items-center gap-2 p-1.5 rounded hover:bg-surface-gray-2",
-              href: app.route,
+              icon: AppsIcon,
+              label: __("Administration"),
+              onClick: () => (window.location.href = "/desk"),
             },
-            [
-              h("img", { src: app.logo, class: "size-6" }),
-              h(
-                "span",
-                { class: "max-w-18 text-sm w-full truncate" },
-                app.title
-              ),
-            ]
-          ),
-        })),
-      },
-      {
-        icon: LucideBook,
-        label: __("Documentation"),
-        onClick: () => window.open("https://docs.frappe.io/drive", "_blank"),
-      },
-      {
-        icon: LucideBadgeHelp,
-        label: __("Support"),
-        onClick: () => window.open("https://t.me/frappedrive", "_blank"),
-      },
+          ]
+        : []),
       {
         icon: LucideMoon,
-        label: "Toggle theme",
+        label: "Toggle Theme",
         onClick: toggleTheme,
       },
     ],
@@ -172,7 +145,7 @@ const settingsItems = computed(() => [
       },
       {
         icon: "log-out",
-        label: __("Log out"),
+        label: __("Log Out"),
         onClick: logout,
       },
     ],
@@ -218,7 +191,7 @@ const sidebarItems = computed(() => {
       ],
     },
     {
-      label: "Drive",
+      label: "Files",
       items: [
         {
           label: "Home",
@@ -268,7 +241,7 @@ const sidebarItems = computed(() => {
       collapsible: true,
       items: dynamicList([
         {
-          label: "Favourites",
+          label: "Favorites",
           to: `/favourites`,
           icon: LucideStar,
           isActive: first.name == "Favourites",

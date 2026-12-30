@@ -1,0 +1,4 @@
+Montserrat (Copyright 2011 The Montserrat Project Authors) and Poppins
+(Copyright 2020 The Poppins Project Authors) are licensed under the
+SIL Open Font License, Version 1.1 - https://openfonts.org/
+Files: latin subsets downloaded from Google Fonts.

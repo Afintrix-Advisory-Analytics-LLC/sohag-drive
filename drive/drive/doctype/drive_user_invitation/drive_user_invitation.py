@@ -39,7 +39,7 @@ class DriveUserInvitation(Document):
                         "doctype": "Drive Notification",
                         "to_user": admin,
                         "type": "Team",
-                        "message": f"A person ({self.email}) from your domain has joined Frappe Drive",
+                        "message": f"A person ({self.email}) from your domain has joined",
                     }
                 ).insert(ignore_permissions=True)
             frappe.db.commit()
@@ -47,11 +47,11 @@ class DriveUserInvitation(Document):
     def invite_via_email(self):
         frappe.sendmail(
             recipients=self.email,
-            subject=f"Frappe Drive - Invitation",
+            subject="Your Invitation to Afintrix",
             template="drive_invitation",
             args={
                 "invite_link": get_invite_link(self.name),
-                "user": frappe.session.user,
+                "user": frappe.utils.get_fullname(frappe.session.user),
                 "team_name": frappe.db.get_value("Drive Team", self.team, "title"),
             },
             now=True,

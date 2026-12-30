@@ -151,19 +151,10 @@ const modelColor = computed(() => {
 
 const emit = defineEmits(["update:modelValue"])
 
-const colors = [
-  "#FFB3E6",
-  "#00B3E6",
-  "#E6B333",
-  "#3366E6",
-  "#999966",
-  "#99FF99",
-  "#B34D4D",
-  "#80B300",
-] as HashString[]
+const colors = ["#1E39D6","#121CA4","#0E1340","#8A5E12","#15803D","#B45309","#C0392B","#70788F"] as HashString[]
 
 if (!isSupported.value) {
-  colors.push("#B34D4D")
+  colors.push("#8FA0EC")
 }
 
 const setColorSelectorPosition = (color: HashString) => {

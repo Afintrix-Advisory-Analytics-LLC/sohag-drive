@@ -1,0 +1,283 @@
+@import url("/assets/afintrix_signin/css/afx_base.css");
+
+:root:root {
+	--primary: var(--ax-fill);
+	--primary-color: var(--ax-fill);
+	--btn-primary: var(--ax-fill);
+	--text-color: var(--ax-text);
+	--heading-color: var(--ax-heading);
+	--text-muted: var(--ax-muted);
+	--text-light: var(--ax-muted);
+	--gray-600: var(--ax-muted);
+	--border-color: var(--ax-line);
+	--dark-border-color: var(--ax-line);
+	--control-bg: var(--ax-field);
+	--bg-color: var(--ax-canvas);
+	--subtle-fg: var(--ax-canvas);
+	--card-bg: var(--ax-surface);
+	--fg-color: var(--ax-surface);
+	--font-stack: var(--ax-font-body);
+	--border-radius: 8px;
+	--border-radius-md: 8px;
+	--border-radius-lg: 8px;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+	font-family: var(--ax-font-body) !important;
+	font-variation-settings: normal !important;
+	color: var(--ax-text);
+}
+
+html,
+body,
+body > div[id^="page-"] {
+	background-color: var(--ax-canvas) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.portal-section.head .title,
+.page-card-head,
+.page-card-head .title,
+.page-card-head .indicator {
+	font-family: var(--ax-font-head) !important;
+	font-weight: 600 !important;
+	color: var(--ax-heading) !important;
+}
+
+a {
+	color: var(--ax-blue);
+}
+
+.portal-container,
+.page-card,
+.web-form,
+.login-content.page-card,
+.third-party-wrapper.portal-items {
+	background: var(--ax-surface) !important;
+	border: 1px solid var(--ax-line);
+	border-radius: 8px;
+	box-shadow: var(--ax-shadow);
+}
+
+.btn {
+	height: auto !important;
+	padding: 12px 18px !important;
+	border-radius: var(--ax-r-btn);
+	font-size: 13px !important;
+	line-height: 16px;
+	font-weight: 600 !important;
+	box-shadow: none;
+	transition: background-color 0.15s var(--ax-ease), border-color 0.15s var(--ax-ease);
+}
+
+.btn.btn-primary {
+	background: var(--ax-fill);
+	border: 1px solid var(--ax-fill);
+	color: var(--ax-on-fill);
+}
+
+.btn.btn-primary:hover {
+	background: var(--ax-ink);
+	border-color: var(--ax-ink);
+}
+
+.btn:is(.btn-default, .btn-secondary, .btn-light) {
+	background: var(--ax-surface) !important;
+	border: 1px solid var(--ax-line);
+	color: var(--ax-navy);
+}
+
+.btn:is(.btn-default, .btn-secondary, .btn-light):hover {
+	border-color: var(--ax-blue);
+}
+
+.btn:focus,
+.btn:focus-visible {
+	outline: 0;
+	box-shadow: 0 0 0 3px var(--ax-focus-ring) !important;
+}
+
+.form-control {
+	height: 40px !important;
+	background-color: var(--ax-field);
+	border: 1px solid var(--ax-field-line);
+	border-radius: var(--ax-r-field);
+	color: var(--ax-ink);
+	box-shadow: none;
+}
+
+.form-control:focus {
+	background-color: var(--ax-surface);
+	border-color: var(--ax-blue);
+	box-shadow: 0 0 0 3px var(--ax-focus-ring);
+}
+
+.avatar .avatar-frame.standard-image {
+	background: var(--ax-fill);
+	color: var(--ax-on-fill);
+}
+
+.avatar.avatar-small {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--ax-gold);
+}
+
+.navbar-brand img {
+	max-height: 44px;
+}
+
+.afx-error {
+	max-width: 480px;
+	margin: 96px auto 24px;
+	padding: 48px 32px;
+	background: var(--ax-surface);
+	border: 1px solid var(--ax-line);
+	border-radius: 8px;
+	box-shadow: var(--ax-shadow);
+	text-align: center;
+}
+
+.afx-error img {
+	height: 56px;
+	margin: 0 auto 24px;
+}
+
+.afx-error h1 {
+	margin: 0;
+	font-size: 28px;
+}
+
+.afx-error p {
+	margin: 12px 0 24px;
+}
+
+.afx-error-foot {
+	font-size: 12px;
+	color: var(--ax-muted);
+	text-align: center;
+}
+
+textarea.form-control {
+	height: auto !important;
+}
+
+p,
+label,
+.item-link-text {
+	font-weight: 400;
+}
+
+body[data-path="me"] :is(.page-content-wrapper, .container, .page_content) {
+	background: transparent !important;
+}
+
+.control-value.like-disabled-input {
+	background: var(--ax-field) !important;
+	border: 1px solid var(--ax-field-line);
+	color: var(--ax-text);
+	font-weight: 400;
+}
+
+.web-form-container ~ .afx-foot,
+body > .afx-foot {
+	padding: 16px 24px;
+	font-size: 12px;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--ax-muted);
+}
+
+/* Page header and copyright line of the public pages. */
+.navbar.navbar-light {
+	background: var(--ax-surface);
+	border-bottom: 1px solid var(--ax-line);
+}
+
+.navbar .afx-nav-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: var(--ax-font-body);
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--ax-muted) !important;
+}
+
+.navbar .afx-nav-brand img {
+	height: 40px;
+	width: auto;
+}
+
+.navbar .avatar {
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px var(--ax-gold);
+}
+
+.afx-foot.afx-foot {
+	padding: 16px 24px;
+	font-family: var(--ax-font-body);
+	font-size: 12px;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--ax-muted);
+	background: transparent;
+	border: 0;
+}
+
+.navbar .avatar .avatar-frame.standard-image {
+	background: var(--ax-active-tint) !important;
+	color: var(--ax-blue) !important;
+}
+
+.navbar .avatar,
+.navbar .avatar .avatar-frame {
+	overflow: visible;
+	border-radius: 50%;
+}
+
+.navbar :is(.navbar-nav, .nav-link, .nav-avatar) {
+	overflow: visible;
+}
+
+.web-form-container .web-form-title :is(h1, .ellipsis) {
+	white-space: normal;
+	overflow: visible;
+}
+
+.web-form-container .es-badge,
+.web-form-container .indicator-pill.orange {
+	background: color-mix(in srgb, var(--ax-warn) 10%, var(--ax-surface));
+	color: var(--ax-warn);
+}
+
+.web-form-container .rating {
+	--star-fill: var(--ax-line-strong);
+}
+
+.web-form-container .rating svg :is(.right-half, .left-half) {
+	fill: var(--star-fill);
+	stroke: var(--star-fill);
+}
+
+.web-form-container .rating svg :is(.star-hover, .star-click) {
+	--star-fill: var(--ax-gold);
+}
+
+body:has(.web-form-container) .modal .modal-title,
+.success-page .success-title {
+	font-family: var(--ax-font-head) !important;
+	font-weight: 600 !important;
+	color: var(--ax-heading) !important;
+}
+
+.modal .close-alt {
+	fill: var(--ax-muted);
+}

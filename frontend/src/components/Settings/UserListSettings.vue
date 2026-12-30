@@ -212,7 +212,7 @@
                 <Tooltip
                   :text="
                     invite.status === 'Proposed'
-                      ? 'A person from your domain has joined Drive.'
+                      ? 'A person from your domain has joined.'
                       : 'This invite was sent from your team.'
                   "
                 >
@@ -270,7 +270,7 @@
   <Dialog
     v-model="showInvite"
     :options="{
-      title: 'Invite people to ' + teamData.title,
+      title: 'Invite People to ' + teamData.title,
       size: 'lg',
     }"
   >
@@ -335,7 +335,7 @@
     v-if="showRemove"
     v-model="showRemove"
     :options="{
-      title: 'Are you sure?',
+      title: 'Are You Sure?',
       size: 'md',
       message: `Removing ${selectedUser.full_name} will completely revoke their access to your team. You can always add them back using the same email ID.`,
       actions: [

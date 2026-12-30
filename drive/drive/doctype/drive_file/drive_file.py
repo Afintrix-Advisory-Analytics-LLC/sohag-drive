@@ -35,7 +35,7 @@ class DriveFile(Document):
         if self.flags.allow_storage_change or frappe.flags.in_patch or frappe.flags.in_install:
             return
         if self.is_new():
-            frappe.throw("Files and folders can only be created through Drive.", frappe.PermissionError)
+            frappe.throw("Files and folders can only be created on the Files page.", frappe.PermissionError)
         changed = [field for field in STORAGE_FIELDS if self.has_value_changed(field)]
         if changed:
             frappe.throw(f"These fields can't be changed: {', '.join(changed)}", frappe.PermissionError)

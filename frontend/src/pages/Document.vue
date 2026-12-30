@@ -76,7 +76,7 @@
   <LoadingIndicator
     v-else-if="!document.data && document.loading"
     :error="document.error"
-    class="w-10 h-full text-neutral-100 mx-auto"
+    class="w-10 h-full text-ink-gray-8 mx-auto"
   />
   <div
     v-else
@@ -232,8 +232,8 @@ const saveDocument = (comment = false) => {
         yjs: fromUint8Array(yjsContent.value || ""),
         comment,
       }
-      if (docSettings.doc.settings.collab) delete params.content
-      else delete params.yjs
+      if (!docSettings.doc.settings.collab) delete params.yjs
+      else if (comment === true) delete params.content
       updateDocument.submit(params)
     } else
       updateDocument.submit({
@@ -246,7 +246,7 @@ const saveDocument = (comment = false) => {
 const inIframe = inject("inIframe")
 
 const onSuccess = (data) => {
-  window.document.title = data.title
+  window.document.title = data.title + " - Afintrix"
   updateURLSlug(data.title)
 
   document.setData(prettyData([data])[0])

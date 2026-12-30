@@ -1,0 +1,8 @@
+.git
+.env
+**/node_modules
+**/__pycache__
+**/*.pyc
+cypress
+drive/public/frontend
+drive/www/drive.html

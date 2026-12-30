@@ -64,7 +64,7 @@
           :variant="version.name === current?.name ? 'outline' : 'ghost'"
           class="text-start text-sm py-4"
           :label="
-            version.manual ? version.title : formatDate(version.title).slice(10)
+            version.manual ? version.title : formatDate(version.title).slice(9)
           "
           @click="renderSnapshot(version)"
         />
@@ -130,7 +130,7 @@ watch(tab, () => clearSnapshot(false))
 
 emitter.on("restore-snapshot", (details) => {
   createDialog({
-    title: "Are you sure?",
+    title: "Are You Sure?",
     message: details.manual
       ? `You are restoring to a previous version: ${details.title}.`
       : `You are restoring the document to how it was at ${details.title}.`,
