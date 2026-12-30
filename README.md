@@ -9,7 +9,7 @@ General Public License v3.0. This version is under the same license, see [LICENS
 
 ## Branches
 
-- `main` is the Afintrix version. It is built on release 0.4.6 of the original (its `main` branch).
+- `master` is the Afintrix version. It is built on release 0.4.6 of the original (its `main` branch).
 - `develop` is an untouched copy of the original's `develop` branch. Do not deploy it: the original archived it,
   it no longer contains the document editor, and it stores files in another database structure.
 
